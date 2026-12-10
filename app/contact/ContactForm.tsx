@@ -1,128 +1,103 @@
-'use client';
+"use client";
 
-import { useActionState } from 'react';
-import { sendEmail, type EmailFormState } from '@/app/actions/sendEmail';
-import { Turnstile } from '@marsidev/react-turnstile';
+import React, { useActionState, useState } from "react";
+import { Turnstile } from "@marsidev/react-turnstile";
+import { sendEmail, type EmailFormState } from "../actions/sendEmail";
 
 const initialState: EmailFormState = {
   success: false,
-  message: '',
-  error: '',
-};
-
-// Web Audio API Synthesized Water Droplet Sound Effect
-const playWaterDropSound = () => {
-  try {
-    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-
-    osc.type = "sine";
-    const now = ctx.currentTime;
-    // Classic water droplet pitch sweep (low -> high -> low)
-    osc.frequency.setValueAtTime(650, now);
-    osc.frequency.exponentialRampToValueAtTime(1400, now + 0.04);
-    osc.frequency.exponentialRampToValueAtTime(450, now + 0.13);
-
-    gain.gain.setValueAtTime(0, now);
-    gain.gain.linearRampToValueAtTime(0.35, now + 0.015);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
-
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-
-    osc.start(now);
-    osc.stop(now + 0.15);
-  } catch {
-    // Ignore audio permission restrictions
-  }
+  message: "",
+  error: "",
 };
 
 export default function ContactForm() {
   const [state, formAction, isPending] = useActionState(sendEmail, initialState);
+  const [turnstileToken, setTurnstileToken] = useState<string>("");
+
+  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
 
   return (
-    <form action={formAction} className="contact-form" style={{ marginTop: 0, maxWidth: "100%" }}>
-      <div className="field">
-        <label htmlFor="name">NAME *</label>
-        <input
-          type="text"
-          id="name"
-          name="name"
-          required
-          onFocus={playWaterDropSound}
-          onClick={playWaterDropSound}
-          placeholder="Enter your full name"
-        />
+    <form action={formAction} className="tmx-contact-form">
+      <input type="hidden" name="cf-turnstile-response" value={turnstileToken} />
+
+      <div className="tmx-form-grid">
+        <div className="tmx-form-group">
+          <label htmlFor="contact-name">Full Name *</label>
+          <input
+            id="contact-name"
+            name="name"
+            type="text"
+            required
+            placeholder="Enter your name"
+            className="tmx-form-control"
+          />
+        </div>
+
+        <div className="tmx-form-group">
+          <label htmlFor="contact-email">Email Address *</label>
+          <input
+            id="contact-email"
+            name="email"
+            type="email"
+            required
+            placeholder="Enter your email"
+            className="tmx-form-control"
+          />
+        </div>
+
+        <div className="tmx-form-group">
+          <label htmlFor="contact-phone">Phone Number</label>
+          <input
+            id="contact-phone"
+            name="phone"
+            type="tel"
+            placeholder="+91 98765 43210"
+            className="tmx-form-control"
+          />
+        </div>
+
+        <div className="tmx-form-group">
+          <label htmlFor="contact-subject">Subject / Requirement</label>
+          <select id="contact-subject" name="subject" className="tmx-form-control">
+            <option value="Industrial RO Plant">Industrial RO Plant</option>
+            <option value="STP / ETP Wastewater Plant">STP / ETP Wastewater Plant</option>
+            <option value="Water Softener / DM Plant">Water Softener / DM Plant</option>
+            <option value="Water Treatment Chemicals">Water Treatment Chemicals</option>
+            <option value="AMC & Spare Parts">AMC &amp; Spare Parts</option>
+            <option value="General Inquiry">General Inquiry</option>
+          </select>
+        </div>
+
+        <div className="tmx-form-group tmx-form-full">
+          <label htmlFor="contact-message">Enquiry Details *</label>
+          <textarea
+            id="contact-message"
+            name="message"
+            rows={4}
+            required
+            placeholder="Share your feed water TDS, flow capacity (LPH/KLD), or chemical requirement..."
+            className="tmx-form-control tmx-form-textarea"
+          />
+        </div>
       </div>
-      <div className="field">
-        <label htmlFor="phone">PHONE</label>
-        <input
-          type="tel"
-          id="phone"
-          name="phone"
-          onFocus={playWaterDropSound}
-          onClick={playWaterDropSound}
-          placeholder="Enter phone number"
-        />
-      </div>
-      <div className="field">
-        <label htmlFor="email">EMAIL *</label>
-        <input
-          type="email"
-          id="email"
-          name="email"
-          required
-          onFocus={playWaterDropSound}
-          onClick={playWaterDropSound}
-          placeholder="Enter email address"
-        />
-      </div>
-      <div className="field">
-        <label htmlFor="subject">SUBJECT</label>
-        <input
-          type="text"
-          id="subject"
-          name="subject"
-          onFocus={playWaterDropSound}
-          onClick={playWaterDropSound}
-          placeholder="Inquiry subject"
-        />
-      </div>
-      <div className="field">
-        <label htmlFor="message">MESSAGE *</label>
-        <textarea
-          id="message"
-          name="message"
-          rows={5}
-          required
-          onFocus={playWaterDropSound}
-          onClick={playWaterDropSound}
-          placeholder="Write your inquiry message here..."
-        ></textarea>
-      </div>
-      
-      <div className="field">
-        <Turnstile siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!} />
-      </div>
-      
-      <button type="submit" className="submit-btn" disabled={isPending}>
-        {isPending ? 'Sending...' : 'Send Message'}
+
+      {siteKey && (
+        <div className="tmx-turnstile-wrap">
+          <Turnstile
+            siteKey={siteKey}
+            onSuccess={(token) => setTurnstileToken(token)}
+            onExpire={() => setTurnstileToken("")}
+          />
+        </div>
+      )}
+
+      {state.error && <p className="tmx-form-error">{state.error}</p>}
+      {state.success && <p className="tmx-form-success">{state.message}</p>}
+
+      <button type="submit" disabled={isPending} className="tmx-submit-btn">
+        {isPending ? "Sending..." : "Submit"}
       </button>
-
-      {state?.success && (
-        <div className="success-message" style={{ color: 'green', marginTop: '1rem' }}>
-          {state.message}
-        </div>
-      )}
-
-      {state?.error && (
-        <div className="error-message" style={{ color: 'red', marginTop: '1rem' }}>
-          {state.error}
-        </div>
-      )}
     </form>
   );
 }
+

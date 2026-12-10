@@ -1,0 +1,1900 @@
+:root {
+  --grey: #9D9D9D;
+  --red: #ED3438;
+  --gold: #C5995B;
+  --White: #fff;
+  --TextColor: #000000;
+  --background: #333;
+  --text: #FFF;
+  --highlight: #39AC4C;
+  --text-gradient1: linear-gradient(45deg, #000000 9%, #ED3438 58%);
+  --text-gradient2: linear-gradient(45deg, #000000 9%, #ED3438 36%);
+  --text-gradient3: linear-gradient(45deg, #ffffff 9%, #3a3a3a 58%);
+  --black-box-shadow1: 0px 0px 15px 9px rgba(0, 0, 0, 0.05);
+  --greyBg: #EAEEF2;
+  --black: #000000;
+  --font-weight-100: 100;
+  --font-weight-200: 200;
+  --font-weight-300: 300;
+  --font-weight-400: 400;
+  --font-weight-500: 500;
+  --font-weight-600: 600;
+  --font-weight-700: 700;
+  --grid-columns: 12;
+  --grid-gutter: 20px;
+  --grid-margin: calc(7.3611111111* var(--vw, 1vw));
+  --grid-outer: 32px;
+  --fs-90: 90px;
+  --fs-72: 72px;
+  --fs-62: 62px;
+  --fs-56: 56px;
+  --fs-46: 46px;
+  --fs-42: 42px;
+  --fs-40: 40px;
+  --fs-38: 38px;
+  --fs-36: 36px;
+  --fs-34: 34px;
+  --fs-32: 32px;
+  --fs-30: 30px;
+  --fs-26: 26px;
+  --fs-24: 24px;
+  --fs-22: 22px;
+  --fs-20: 20px;
+  --fs-18: 18px;
+  --fs-17: 17px;
+  --fs-16: 16px;
+  --fs-15: 15px;
+  --fs-14: 14px;
+  --fs-13: 13px;
+  --fs-12: 12px;
+  /* Fonts */
+}
+
+:root .font-weight-100 {
+  font-weight: var(--font-weight-100);
+}
+
+:root .font-weight-200 {
+  font-weight: var(--font-weight-200);
+}
+
+:root .font-weight-300 {
+  font-weight: var(--font-weight-300);
+}
+
+:root .font-weight-400 {
+  font-weight: var(--font-weight-400);
+}
+
+:root .font-weight-500 {
+  font-weight: var(--font-weight-500);
+}
+
+:root .font-weight-600 {
+  font-weight: var(--font-weight-600);
+}
+
+:root .font-weight-700 {
+  font-weight: var(--font-weight-700);
+}
+
+:root .white-text {
+  color: var(--White) !important;
+}
+
+:root .red {
+  color: var(--red) !important;
+}
+
+:root .grey {
+  color: var(--grey) !important;
+}
+
+:root .TextColor {
+  color: var(--TextColor) !important;
+}
+
+html,
+body {
+  font-family: "Poppins", serif !important;
+  padding: 0px;
+  margin: 0px;
+  touch-action: pan-x pan-y;
+}
+
+.mt0 {
+  margin-top: 0px;
+}
+
+.pt0 {
+  padding-top: 0px;
+}
+
+.mb0 {
+  margin-bottom: 0px;
+}
+
+.pb0 {
+  padding-bottom: 0px;
+}
+
+.ml0 {
+  margin-left: 0px;
+}
+
+.pl0 {
+  padding-left: 0px;
+}
+
+.mr0 {
+  margin-right: 0px;
+}
+
+.pr0 {
+  padding-right: 0px;
+}
+
+.m0 {
+  margin: 0px;
+}
+
+.p0 {
+  padding: 0px;
+}
+
+.mt5 {
+  margin-top: 5px;
+}
+
+.pt5 {
+  padding-top: 5px;
+}
+
+.mb5 {
+  margin-bottom: 5px;
+}
+
+.pb5 {
+  padding-bottom: 5px;
+}
+
+.ml5 {
+  margin-left: 5px;
+}
+
+.pl5 {
+  padding-left: 5px;
+}
+
+.mr5 {
+  margin-right: 5px;
+}
+
+.pr5 {
+  padding-right: 5px;
+}
+
+.m5 {
+  margin: 5px;
+}
+
+.p5 {
+  padding: 5px;
+}
+
+.mt10 {
+  margin-top: 10px;
+}
+
+.pt10 {
+  padding-top: 10px;
+}
+
+.mb10 {
+  margin-bottom: 10px;
+}
+
+.pb10 {
+  padding-bottom: 10px;
+}
+
+.ml10 {
+  margin-left: 10px;
+}
+
+.pl10 {
+  padding-left: 10px;
+}
+
+.mr10 {
+  margin-right: 10px;
+}
+
+.pr10 {
+  padding-right: 10px;
+}
+
+.m10 {
+  margin: 10px;
+}
+
+.p10 {
+  padding: 10px;
+}
+
+.mt15 {
+  margin-top: 15px;
+}
+
+.pt15 {
+  padding-top: 15px;
+}
+
+.mb15 {
+  margin-bottom: 15px;
+}
+
+.pb15 {
+  padding-bottom: 15px;
+}
+
+.ml15 {
+  margin-left: 15px;
+}
+
+.pl15 {
+  padding-left: 15px;
+}
+
+.mr15 {
+  margin-right: 15px;
+}
+
+.pr15 {
+  padding-right: 15px;
+}
+
+.m15 {
+  margin: 15px;
+}
+
+.p15 {
+  padding: 15px;
+}
+
+.mt20 {
+  margin-top: 20px;
+}
+
+.pt20 {
+  padding-top: 20px;
+}
+
+.mb20 {
+  margin-bottom: 20px;
+}
+
+.pb20 {
+  padding-bottom: 20px;
+}
+
+.ml20 {
+  margin-left: 20px;
+}
+
+.pl20 {
+  padding-left: 20px;
+}
+
+.mr20 {
+  margin-right: 20px;
+}
+
+.pr20 {
+  padding-right: 20px;
+}
+
+.m20 {
+  margin: 20px;
+}
+
+.p20 {
+  padding: 20px;
+}
+
+.mt25 {
+  margin-top: 25px;
+}
+
+.pt25 {
+  padding-top: 25px;
+}
+
+.mb25 {
+  margin-bottom: 25px;
+}
+
+.pb25 {
+  padding-bottom: 25px;
+}
+
+.ml25 {
+  margin-left: 25px;
+}
+
+.pl25 {
+  padding-left: 25px;
+}
+
+.mr25 {
+  margin-right: 25px;
+}
+
+.pr25 {
+  padding-right: 25px;
+}
+
+.m25 {
+  margin: 25px;
+}
+
+.p25 {
+  padding: 25px;
+}
+
+.mt30 {
+  margin-top: 30px;
+}
+
+.pt30 {
+  padding-top: 30px;
+}
+
+.mb30 {
+  margin-bottom: 30px;
+}
+
+.pb30 {
+  padding-bottom: 30px;
+}
+
+.ml30 {
+  margin-left: 30px;
+}
+
+.pl30 {
+  padding-left: 30px;
+}
+
+.mr30 {
+  margin-right: 30px;
+}
+
+.pr30 {
+  padding-right: 30px;
+}
+
+.m30 {
+  margin: 30px;
+}
+
+.p30 {
+  padding: 30px;
+}
+
+.mt35 {
+  margin-top: 35px;
+}
+
+.pt35 {
+  padding-top: 35px;
+}
+
+.mb35 {
+  margin-bottom: 35px;
+}
+
+.pb35 {
+  padding-bottom: 35px;
+}
+
+.ml35 {
+  margin-left: 35px;
+}
+
+.pl35 {
+  padding-left: 35px;
+}
+
+.mr35 {
+  margin-right: 35px;
+}
+
+.pr35 {
+  padding-right: 35px;
+}
+
+.m35 {
+  margin: 35px;
+}
+
+.p35 {
+  padding: 35px;
+}
+
+.mt40 {
+  margin-top: 40px;
+}
+
+.pt40 {
+  padding-top: 40px;
+}
+
+.mb40 {
+  margin-bottom: 40px;
+}
+
+.pb40 {
+  padding-bottom: 40px;
+}
+
+.ml40 {
+  margin-left: 40px;
+}
+
+.pl40 {
+  padding-left: 40px;
+}
+
+.mr40 {
+  margin-right: 40px;
+}
+
+.pr40 {
+  padding-right: 40px;
+}
+
+.m40 {
+  margin: 40px;
+}
+
+.p40 {
+  padding: 40px;
+}
+
+.mt45 {
+  margin-top: 45px;
+}
+
+.pt45 {
+  padding-top: 45px;
+}
+
+.mb45 {
+  margin-bottom: 45px;
+}
+
+.pb45 {
+  padding-bottom: 45px;
+}
+
+.ml45 {
+  margin-left: 45px;
+}
+
+.pl45 {
+  padding-left: 45px;
+}
+
+.mr45 {
+  margin-right: 45px;
+}
+
+.pr45 {
+  padding-right: 45px;
+}
+
+.m45 {
+  margin: 45px;
+}
+
+.p45 {
+  padding: 45px;
+}
+
+.mt50 {
+  margin-top: 50px;
+}
+
+.pt50 {
+  padding-top: 50px;
+}
+
+.mb50 {
+  margin-bottom: 50px;
+}
+
+.pb50 {
+  padding-bottom: 50px;
+}
+
+.ml50 {
+  margin-left: 50px;
+}
+
+.pl50 {
+  padding-left: 50px;
+}
+
+.mr50 {
+  margin-right: 50px;
+}
+
+.pr50 {
+  padding-right: 50px;
+}
+
+.m50 {
+  margin: 50px;
+}
+
+.p50 {
+  padding: 50px;
+}
+
+.mt55 {
+  margin-top: 55px;
+}
+
+.pt55 {
+  padding-top: 55px;
+}
+
+.mb55 {
+  margin-bottom: 55px;
+}
+
+.pb55 {
+  padding-bottom: 55px;
+}
+
+.ml55 {
+  margin-left: 55px;
+}
+
+.pl55 {
+  padding-left: 55px;
+}
+
+.mr55 {
+  margin-right: 55px;
+}
+
+.pr55 {
+  padding-right: 55px;
+}
+
+.m55 {
+  margin: 55px;
+}
+
+.p55 {
+  padding: 55px;
+}
+
+.mt60 {
+  margin-top: 60px;
+}
+
+.pt60 {
+  padding-top: 60px;
+}
+
+.mb60 {
+  margin-bottom: 60px;
+}
+
+.pb60 {
+  padding-bottom: 60px;
+}
+
+.ml60 {
+  margin-left: 60px;
+}
+
+.pl60 {
+  padding-left: 60px;
+}
+
+.mr60 {
+  margin-right: 60px;
+}
+
+.pr60 {
+  padding-right: 60px;
+}
+
+.m60 {
+  margin: 60px;
+}
+
+.p60 {
+  padding: 60px;
+}
+
+.mt65 {
+  margin-top: 65px;
+}
+
+.pt65 {
+  padding-top: 65px;
+}
+
+.mb65 {
+  margin-bottom: 65px;
+}
+
+.pb65 {
+  padding-bottom: 65px;
+}
+
+.ml65 {
+  margin-left: 65px;
+}
+
+.pl65 {
+  padding-left: 65px;
+}
+
+.mr65 {
+  margin-right: 65px;
+}
+
+.pr65 {
+  padding-right: 65px;
+}
+
+.m65 {
+  margin: 65px;
+}
+
+.p65 {
+  padding: 65px;
+}
+
+.mt70 {
+  margin-top: 70px;
+}
+
+.pt70 {
+  padding-top: 70px;
+}
+
+.mb70 {
+  margin-bottom: 70px;
+}
+
+.pb70 {
+  padding-bottom: 70px;
+}
+
+.ml70 {
+  margin-left: 70px;
+}
+
+.pl70 {
+  padding-left: 70px;
+}
+
+.mr70 {
+  margin-right: 70px;
+}
+
+.pr70 {
+  padding-right: 70px;
+}
+
+.m70 {
+  margin: 70px;
+}
+
+.p70 {
+  padding: 70px;
+}
+
+.mt75 {
+  margin-top: 75px;
+}
+
+.pt75 {
+  padding-top: 75px;
+}
+
+.mb75 {
+  margin-bottom: 75px;
+}
+
+.pb75 {
+  padding-bottom: 75px;
+}
+
+.ml75 {
+  margin-left: 75px;
+}
+
+.pl75 {
+  padding-left: 75px;
+}
+
+.mr75 {
+  margin-right: 75px;
+}
+
+.pr75 {
+  padding-right: 75px;
+}
+
+.m75 {
+  margin: 75px;
+}
+
+.p75 {
+  padding: 75px;
+}
+
+.mt80 {
+  margin-top: 80px;
+}
+
+.pt80 {
+  padding-top: 80px;
+}
+
+.mb80 {
+  margin-bottom: 80px;
+}
+
+.pb80 {
+  padding-bottom: 80px;
+}
+
+.ml80 {
+  margin-left: 80px;
+}
+
+.pl80 {
+  padding-left: 80px;
+}
+
+.mr80 {
+  margin-right: 80px;
+}
+
+.pr80 {
+  padding-right: 80px;
+}
+
+.m80 {
+  margin: 80px;
+}
+
+.p80 {
+  padding: 80px;
+}
+
+.mt90 {
+  margin-top: 90px;
+}
+
+.pt90 {
+  padding-top: 90px;
+}
+
+.mb90 {
+  margin-bottom: 90px;
+}
+
+.pb90 {
+  padding-bottom: 90px;
+}
+
+.ml90 {
+  margin-left: 90px;
+}
+
+.pl90 {
+  padding-left: 90px;
+}
+
+.mr90 {
+  margin-right: 90px;
+}
+
+.pr90 {
+  padding-right: 90px;
+}
+
+.m90 {
+  margin: 90px;
+}
+
+.p90 {
+  padding: 90px;
+}
+
+.mt100 {
+  margin-top: 100px;
+}
+
+.pt100 {
+  padding-top: 100px;
+}
+
+.mb100 {
+  margin-bottom: 100px;
+}
+
+.pb100 {
+  padding-bottom: 100px;
+}
+
+.ml100 {
+  margin-left: 100px;
+}
+
+.pl100 {
+  padding-left: 100px;
+}
+
+.mr100 {
+  margin-right: 100px;
+}
+
+.pr100 {
+  padding-right: 100px;
+}
+
+.m100 {
+  margin: 100px;
+}
+
+.p100 {
+  padding: 100px;
+}
+
+.mt110 {
+  margin-top: 110px;
+}
+
+.pt110 {
+  padding-top: 110px;
+}
+
+.mb110 {
+  margin-bottom: 110px;
+}
+
+.pb110 {
+  padding-bottom: 110px;
+}
+
+.ml110 {
+  margin-left: 110px;
+}
+
+.pl110 {
+  padding-left: 110px;
+}
+
+.mr110 {
+  margin-right: 110px;
+}
+
+.pr110 {
+  padding-right: 110px;
+}
+
+.m110 {
+  margin: 110px;
+}
+
+.p110 {
+  padding: 110px;
+}
+
+a {
+  text-decoration: none !important;
+}
+
+a:hover {
+  text-decoration: none !important;
+}
+
+.split-parent,
+.words,
+.chars {
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+  transform-origin: bottom;
+}
+
+[text-split] {
+  opacity: 0;
+}
+
+.pt-50 {
+  padding-top: 50px;
+}
+
+.pb-50 {
+  padding-bottom: 50px;
+}
+
+p {
+  font-size: var(--fs-18);
+  line-height: 26px;
+  color: var(--black);
+  font-weight: var(--font-weight-400);
+}
+
+.common-cta {
+  color: var(--TextColor);
+  font-size: 18px;
+  font-weight: var(--font-weight-500);
+  position: relative;
+  display: flex;
+  transition: 1s;
+  height: 30px;
+}
+
+.common-cta .arrow {
+  width: 10px;
+  height: 10px;
+  background-color: var(--red);
+  display: inline-block;
+  border-radius: 30px;
+  text-align: center;
+  margin-right: 5px;
+  overflow: hidden;
+  transition: 0.5s;
+  transform: translate(0px, 8px);
+}
+
+.common-cta .arrow img {
+  width: 15px;
+  opacity: 0;
+  visibility: hidden;
+  transform: 0.3s;
+}
+
+.common-cta:hover {
+  color: var(--red);
+}
+
+.common-cta:hover .arrow {
+  width: 25px;
+  height: 25px;
+  transform: translate(0px, 0px);
+  display: grid;
+  place-content: center;
+}
+
+.common-cta:hover .arrow img {
+  width: 15px;
+  opacity: 1;
+  visibility: visible;
+  transform: 0.3s;
+}
+
+.common_tile {
+  font-size: var(--fs-46);
+  font-weight: var(--font-weight-500);
+  line-height: 1;
+  letter-spacing: -0.1rem;
+}
+
+.common_tile strong {
+  color: var(--red);
+  font-weight: var(--font-weight-500);
+}
+
+.infoNos {
+  border-radius: 15px;
+  border: solid 1px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+  position: relative;
+  display: flex;
+  height: 250px;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: 1s;
+}
+
+.infoNos h3 {
+  font-weight: var(--font-weight-200);
+  font-size: 80px;
+  margin: 0px;
+}
+
+.infoNos h3.text-gradient1,
+.infoNos h3.text-gradient2 {
+  background-image: var(--text-gradient1);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.infoNos h3.text-gradient2 {
+  background-image: var(--text-gradient2);
+}
+
+.infoNos p {
+  font-size: 22px;
+  line-height: 26px;
+}
+
+.infoNos:hover {
+  box-shadow: var(--black-box-shadow1);
+}
+
+.text_24 {
+  font-size: var(--fs-24);
+}
+
+
+
+.fill-button {
+  color: var(--White);
+  background-color: var(--red);
+  font-size: 18px;
+  font-weight: var(--font-weight-500);
+  position: relative;
+  display: inline-block;
+  margin-top: 10px;
+  transition: 1s;
+  padding: 15px 30px;
+  border-radius: 8px;
+  transition: 0.5s;
+}
+
+.fill-button:hover {
+  background-color: var(--black);
+  color: var(--White);
+}
+
+/* common form styles */
+
+.SearchCards .search-results-list {
+  overflow-y: scroll;
+  max-height: 180px;
+  padding-bottom: 40px;
+}
+
+.thermGlobalForm {
+  background-color: #eef2f6 !important;
+}
+
+.thermGlobalForm .contact-form-wrapper h3,
+.thermGlobalForm .contact-form-wrapper .webform-heading {
+  font-size: 30px;
+  font-weight: 600;
+  color: #000;
+}
+
+/* Popup form titles are <p class="webform-heading"> (custom_webform_handler.module), not <h3>,
+   so they stay out of every page's heading outline; keep the old <h3> box. */
+.thermGlobalForm .contact-form-wrapper .webform-heading {
+  line-height: 1.2;
+  margin: 0;
+}
+
+.thermGlobalForm .contact-form-wrapper .form-group input,
+.thermGlobalForm .contact-form-wrapper .form-group select,
+.thermGlobalForm .contact-form-wrapper .form-group textarea,
+.thermGlobalForm .contact-form-wrapper .phone_grid_contact input,
+.thermGlobalForm .contact-form-wrapper .phone_grid_contact select,
+.thermGlobalForm .contact-form-wrapper .form-select,
+.thermGlobalForm .contact-form-wrapper .form-control {
+  width: 100%;
+  padding: 18px 20px;
+  background: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  color: #000;
+  font-family: inherit;
+  box-shadow: 0 0 0 1px #eee;
+  margin-top: 20px;
+}
+
+.thermGlobalForm .contact-form-wrapper .phone_grid_contact {
+  display: flex;
+}
+
+.thermGlobalForm .contact-form-wrapper .phone_grid_contact .phone_grid_Input {
+  width: 65%;
+}
+
+.thermGlobalForm .contact-form-wrapper .phone_grid_contact .phone_grid_Input input {
+  width: 100%;
+  border-radius: 0px 10px 10px 0px;
+}
+
+.thermGlobalForm .contact-form-wrapper .phone_grid_contact .phone_grid_Select {
+  width: 35%;
+}
+
+.thermGlobalForm .contact-form-wrapper .phone_grid_contact .phone_grid_Select select {
+  width: 100%;
+  border-radius: 10px 0px 0px 10px;
+}
+
+.thermGlobalForm .contact-form-wrapper .submit-btn {
+  background: #e53935;
+  color: #fff;
+  border: none;
+  padding: 16px 40px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  margin-top: 25px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.thermGlobalForm .contact-form-wrapper .form-group select {
+  position: relative;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right .75rem center;
+  background-size: 16px 12px;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none
+}
+
+.thermGlobalForm .contact-form-wrapper .submit-btn:hover {
+  background: #e53935;
+}
+
+.thermGlobalForm .contact-form-wrapper .form-group input::-webkit-input-placeholder {
+  /* Chrome/Opera/Safari */
+  color: #000;
+  opacity: 1;
+}
+
+.thermGlobalForm .contact-form-wrapper .form-group input::-moz-placeholder {
+  /* Firefox 19+ */
+  color: #000;
+  opacity: 1;
+}
+
+.thermGlobalForm .contact-form-wrapper .form-group input:-ms-input-placeholder {
+  /* IE 10+ */
+  color: #000;
+  opacity: 1;
+}
+
+.thermGlobalForm .contact-form-wrapper .form-group input:-moz-placeholder {
+  /* Firefox 18- */
+  color: #000;
+  opacity: 1;
+}
+
+/* common form styles */
+
+
+.iframe-wrapper {
+  width: 100%;
+  height: 510px;
+  overflow: hidden;
+  /* hides scrollbar */
+}
+
+.iframe-wrapper iframe {
+  width: 100%;
+  height: 550px;
+  /* slightly bigger than wrapper */
+  border: 0;
+}
+
+
+.thank_you_main_wrp {
+
+  padding: 80px 0px;
+
+}
+
+.no_banner_breadcrumb {
+  margin-top: 130px;
+}
+
+
+.not-found-main {
+  width: 100%;
+  height: calc(100vh - 0px);
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.not-found-main .common_tile {
+  margin-bottom: 20px;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.not-found-main p {
+  text-align: center;
+}
+
+.LoadMore {
+  background-color: #fff;
+  padding: 10px 20px;
+  border-radius: 5px;
+  color: #000;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.LoadMore:hover {
+  background-color: #000;
+  color: #fff;
+}
+
+/* res */
+@media (min-width: 1600px) and (max-width: 1919px) {
+  .common_tile {
+    font-size: 42px;
+  }
+}
+
+@media only screen and (min-width: 1400px) and (max-width: 1599px) {
+  .common_tile {
+    font-size: 42px;
+  }
+}
+
+@media only screen and (min-width: 1200px) and (max-width: 1399px) {
+  .common_tile {
+    font-size: 42px;
+  }
+
+  .common-cta {
+    font-size: 16px;
+  }
+
+}
+
+@media only screen and (min-device-width: 768px) and (max-device-width: 1024px) and (orientation: landscape) {
+  .common_tile {
+    font-size: 28px;
+  }
+
+  .common_tile br {
+    display: none;
+  }
+}
+
+@media only screen and (min-device-width: 768px) and (max-device-width: 1024px) and (orientation: portrait) {
+  .common_tile {
+    font-size: 32px;
+  }
+
+  .common_tile br {
+    display: none;
+  }
+}
+
+@media (min-width: 320px) and (max-width: 767px) {
+
+  .no_banner_breadcrumb {
+    margin-top: 80px;
+  }
+
+  .common_tile {
+    font-size: 23px;
+    line-height: 120%;
+  }
+
+  .common_tile br {
+    display: none;
+  }
+
+  .common-cta {
+    font-size: var(--fs-14);
+    align-items: center;
+  }
+
+  .common-cta .arrow {
+    width: 12px;
+    height: 12px;
+    transform: translate(0px, 0px);
+  }
+
+
+  .common-cta:hover .arrow {
+    width: 12px;
+    height: 12px;
+    transform: translate(0px, 0px);
+  }
+
+
+  .common-cta:hover .arrow img {
+    width: 12px;
+  }
+
+  .common-cta {
+    color: var(--red);
+    margin-top: 15px;
+  }
+
+  #newsTabs {
+    justify-content: center;
+    padding: 0px 10px;
+    gap: 14px;
+
+  }
+
+  #newsTabs .nav-link {
+    border: solid 1px #e4e4e4;
+    font-size: 13px;
+    padding: .5rem 0.6rem;
+  }
+
+  .mt50 {
+    margin-top: 30px;
+  }
+
+  #wearethermax_two .mt-5 {
+    margin-top: 1.7rem !important;
+  }
+
+  #wearethermax_two p {
+    line-height: 1.5 !important;
+    font-weight: 300 !important;
+  }
+
+}
+
+@media (min-width: 320px) and (max-width: 767px) {
+
+  .thermGlobalForm {
+    background-color: #eef2f6 !important;
+    padding: 15px !important;
+    overflow-x: hidden !important;
+  }
+
+  .thermGlobalForm .contact-form-wrapper h3,
+  .thermGlobalForm .contact-form-wrapper .webform-heading {
+    font-size: 24px;
+  }
+
+  .thermGlobalForm .f-button {
+    top: 5px !important;
+  }
+
+  .thermGlobalForm .f-button svg {
+    stroke: #000;
+  }
+
+  .pb-50 {
+    padding-bottom: 0px;
+  }
+
+  .pt-50 {
+    padding-top: 0px;
+  }
+
+
+  .product_intro_lhs {
+    margin-top: 20px !important;
+  }
+
+  .cloud_tag {
+    padding: 10px 20px !important;
+    font-size: 13px !important;
+  }
+
+  .product_pdp_product_features {
+    margin-top: 30px !important;
+  }
+
+  .product_pdp_product_features .pf_box .desc_cvr .ttle {
+    font-size: 18px !important;
+  }
+
+  .product_pdp_product_features .pf_box .desc_cvr .desc {
+    font-size: 14px !important;
+  }
+
+
+
+
+
+}
+
+/* iOS-specific fixes for checkboxes */
+@supports (-webkit-touch-callout: none) {
+
+  .thermGlobalForm .contact-form-wrapper .form-group input,
+  .thermGlobalForm .contact-form-wrapper .form-group select,
+  .thermGlobalForm .contact-form-wrapper .form-group textarea,
+  .thermGlobalForm .contact-form-wrapper .phone_grid_contact input,
+  .thermGlobalForm .contact-form-wrapper .phone_grid_contact select,
+  .thermGlobalForm .contact-form-wrapper .form-select,
+  .thermGlobalForm .contact-form-wrapper .form-control {
+    font-size: 16px !important;
+  }
+
+}
+
+
+
+/* =========================================
+   SEARCH RESULTS PAGE (WSP STYLE)
+   ========================================= */
+/* search landing layout */
+.wsp-search-layout {
+  margin-top: 110px;
+}
+
+.wsp-search-layout .letter-spacing-2 {
+  letter-spacing: 2px;
+}
+
+.search-result-card .hover-red:hover {
+  color: #e31837 !important;
+  /* WSP Red */
+  text-decoration: none;
+}
+
+.search-result-card h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.search-sidebar .facet-item {
+  list-style: none;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  padding-left: 20px !important;
+}
+
+.search-sidebar .facet-item a {
+  color: #333;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Ensure images fit the card neatly */
+.card-image-content img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Layout & Spacing */
+.search-result-card {
+  border-color: #e5e5e5 !important;
+}
+
+/* Category Label (The small red text) */
+.search-result-card .result-category {
+  letter-spacing: 1px;
+  font-size: 0.75rem;
+  color: #e31837;
+  /* Thermax/WSP Red */
+}
+
+/* Titles */
+.search-result-card .result-title a {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  transition: color 0.2s ease-in-out;
+}
+
+.search-result-card .result-title a:hover {
+  color: #e31837 !important;
+}
+
+/* Description Text */
+.search-result-card .result-description {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* --- IMAGE HANDLING (Crucial for the clean look) --- */
+.card-media-content {
+  flex-shrink: 0;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .card-media-content {
+    width: 320px;
+    /* Locks the image width on desktop */
+    margin-left: 20px;
+  }
+}
+
+/* Force Drupal's native image output into a cropped rectangle */
+.card-media-content img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  /* Prevents stretching */
+  border-radius: 2px;
+}
+
+/* --- SIDEBAR FACETS --- */
+.search-sidebar .facet-wrapper {
+  background-color: #f4f4f4;
+  /* Light gray background from reference */
+  padding: 24px;
+  border-radius: 4px;
+}
+
+.search-sidebar .facet-item {
+  list-style: none;
+  margin-bottom: 12px;
+  padding-left: 0;
+}
+
+.search-sidebar .facet-item a {
+  display: flex;
+  justify-content: space-between;
+  /* Pushes the count (3) to the right edge */
+  color: #333;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-left: 2px solid transparent;
+  padding-left: 8px;
+  transition: all 0.2s;
+}
+
+.search-sidebar .facet-item a:hover,
+.search-sidebar .facet-item a.is-active {
+  color: #e31837;
+  border-left-color: #e31837;
+}
+
+/* PDF Link styling cleanup */
+.pdf-download-link .file--application-pdf a {
+  color: #e31837;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pdf-download-link .file--application-pdf a:hover {
+  text-decoration: underline;
+}
+
+/* Container for the image column */
+.search-result-card .card-media-content {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+/* On desktop, lock the image column to exactly 250px wide */
+@media (min-width: 768px) {
+  .search-result-card .card-media-content {
+    width: 250px;
+    margin-left: 20px;
+  }
+}
+
+/* The wrapper enforces the height */
+.search-result-card .image-wrapper {
+  width: 100%;
+  height: 160px;
+  /* Lock all images to this exact height */
+  overflow: hidden;
+  border-radius: 6px;
+  background-color: #f8f9fa;
+  /* Light gray fallback for transparent images */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* THE MAGIC PROPERTY: object-fit: cover */
+/* This forces Drupal's rendered <img> tag to act like a background image, 
+   cropping it perfectly to fit the 250x160 box without stretching or distorting it. */
+.search-result-card .image-wrapper img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: top center;
+}
+
+.search-result-card .card-media-content {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .search-result-card .card-media-content {
+    width: 250px;
+    margin-left: 20px;
+  }
+}
+
+.search-result-card .image-wrapper {
+  width: 100%;
+  height: 160px;
+  overflow: hidden;
+  border-radius: 6px;
+  background-color: #f8f9fa;
+}
+
+.search-result-card .search-thumbnail {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: top center;
+}
+
+/* This forces any image into a strict thumbnail box */
+.search-result-card .image-wrapper {
+  width: 100%;
+  height: 160px;
+  overflow: hidden;
+  border-radius: 6px;
+  background-color: #f8f9fa;
+}
+
+.search-result-card .search-thumbnail {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+/* =========================================
+   SIDEBAR FACETS (PREMIUM UI FIX)
+   ========================================= */
+.search-sidebar .facet-wrapper {
+  background: transparent;
+  padding-right: 15px;
+}
+
+.search-sidebar .facets-widget-checkbox ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.search-sidebar .facets-widget-checkbox li {
+  margin-bottom: 14px;
+  /* Slightly more breathing room */
+}
+
+/* Flexbox updated to handle multi-line text beautifully */
+.search-sidebar .facets-widget-checkbox a {
+  display: flex;
+  align-items: flex-start;
+  /* Keeps checkbox at the top if text wraps */
+  text-decoration: none;
+  color: #222;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* The Label (Forces wrapping and prevents overflow) */
+.search-sidebar .facet-item__value {
+  flex: 1 1 auto;
+  margin-left: 6px;
+  word-wrap: break-word;
+  /* The magic fix for overflowing text */
+  white-space: normal;
+  line-height: 1.4;
+  transition: color 0.2s ease;
+}
+
+/* The Count (Locked to the right) */
+.search-sidebar .facet-item__count {
+  flex: 0 0 auto;
+  margin-left: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #666;
+  margin-top: 2px;
+  /* Aligns visually with the first line of text */
+}
+
+/* Hover & Active States */
+.search-sidebar .facets-widget-checkbox a:hover .facet-item__value,
+.search-sidebar .facets-widget-checkbox a.is-active .facet-item__value {
+  color: #e31837;
+}
+
+/* Custom Checkbox aligned for multi-line support */
+.search-sidebar .facets-widget-checkbox input[type="checkbox"] {
+  flex: 0 0 auto;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  /* Pushes checkbox down slightly to align with text cap-height */
+  border: 1.5px solid #bbb;
+  border-radius: 3px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.search-sidebar .facets-widget-checkbox input[type="checkbox"]:hover {
+  border-color: #e31837;
+}
+
+.search-sidebar .facets-widget-checkbox input[type="checkbox"]:checked {
+  background-color: transparent;
+  border-color: #e31837;
+}
+
+.search-sidebar .facets-widget-checkbox input[type="checkbox"]:checked::after {
+  content: '✔';
+  position: absolute;
+  top: -3px;
+  left: 2px;
+  color: #e31837;
+  font-size: 14px;
+}
+
+/* =========================================
+   SEARCH PAGINATION (PREMIUM UI)
+   ========================================= */
+nav[role="navigation"][aria-labelledby="pagination-heading"] {
+  margin-top: 50px;
+  margin-bottom: 50px;
+  display: flex;
+  justify-content: center;
+  /* Centers the pagination under the results */
+}
+
+.js-pager__items {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  align-items: center;
+  gap: 8px;
+  /* Space between numbers/arrows */
+}
+
+/* Base style for all items (links and active text) */
+.js-pager__items li {
+  font-family: 'Helvetica', Arial, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Styling the clickable links and arrows */
+.js-pager__items li a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 10px;
+  text-decoration: none;
+  color: #555;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  background-color: #fff;
+}
+
+/* Styling the ACTIVE page (the one that isn't a link) */
+.js-pager__items li:not(:has(a)) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 15px;
+  background-color: #e31837;
+  /* Thermax Red */
+  color: #fff;
+  border: 1px solid #e31837;
+  border-radius: 4px;
+  cursor: default;
+}
+
+/* Hover effect for links */
+.js-pager__items li a:hover {
+  background-color: #f8f8f8;
+  border-color: #e31837;
+  color: #e31837;
+}
+
+/* Specific styling for the << and >> arrows */
+.js-pager__items li a[aria-hidden="true"] {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+/* Hide the "Page" text to keep it clean (optional) */
+/* This makes "Page 2" just look like "2" */
+.js-pager__items li {
+  overflow: hidden;
+}
+
+/* Video popup on page load */
+.video-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: none;
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.video-popup.is-open {
+  display: block;
+}
+
+.video-popup__inner {
+    position: relative;
+    width: 70%;
+    height: 70%;
+    margin: 0 auto;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.video-popup__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-color: #000;
+}
+
+.video-popup__close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: 28px;
+  line-height: 1;
+  color: #fff;
+  background-color: #e31837;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.video-popup__close:hover {
+  background-color: #fff;
+  color: #e31837;
+}
+
+body.video-popup-open {
+  overflow: hidden;
+}
+
+@media screen and (max-width: 767px) {
+	.video-popup__inner {
+		width: 93% !important;
+		height: auto !important;
+	}
+
+	.video-popup__close {
+	  top: 10px;
+	  right: 10px;
+	  width: 25px;
+	  height: 25px;
+	}	
+}

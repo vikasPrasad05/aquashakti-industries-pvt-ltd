@@ -105,6 +105,24 @@ export default function HeroSlider() {
 
   return (
     <section className="fade-hero-slider" aria-label="Featured water treatment solutions">
+      <div className="hero-water-video-wrap" aria-hidden="true">
+        <svg width="0" height="0" style={{ position: "absolute" }}>
+          <defs>
+            <clipPath id="hero-left-swoop-clip" clipPathUnits="objectBoundingBox">
+              <path d="M0,0 L0.61,0 C0.72,0.25 0.72,0.75 0.61,1 L0,1 Z" />
+            </clipPath>
+          </defs>
+        </svg>
+        <video
+          src="/video/hero-water.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="hero-water-video"
+        />
+        <div className="hero-water-video-overlay" />
+      </div>
       {slides.map((slide, index) => {
         const isActive = index === currentSlide;
         return (

@@ -2,8 +2,6 @@
 
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 export type EmailFormState = {
   success: boolean;
   message: string;
@@ -11,49 +9,63 @@ export type EmailFormState = {
 };
 
 export async function sendEmail(prevState: EmailFormState, formData: FormData) {
-  console.log('sendEmail action triggered');
-  console.log('RESEND_API_KEY present:', !!process.env.RESEND_API_KEY);
-  
-  const name = formData.get('name') as string;
-  const email = formData.get('email') as string;
-  const phone = formData.get('phone') as string;
-  const subject = formData.get('subject') as string;
-  const message = formData.get('message') as string;
+  const name = (formData.get('name') as string | null)?.trim() || '';
+  const email = (formData.get('email') as string | null)?.trim() || '';
+  const phone = (formData.get('phone') as string | null)?.trim() || '';
+  const subject = (formData.get('subject') as string | null)?.trim() || '';
+  const message = (formData.get('message') as string | null)?.trim() || '';
 
   if (!name || !email || !message) {
     return { success: false, message: '', error: 'Please fill in all required fields.' };
   }
 
-  const turnstileResponse = formData.get('cf-turnstile-response') as string;
-
-  if (!turnstileResponse) {
-    return { success: false, message: '', error: 'Please complete the CAPTCHA.' };
-  }
-
-  // Verify Turnstile
-  try {
-    const verifyResponse = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/x-www-form-urlencoded',
-      },
-      body: `secret=${encodeURIComponent(process.env.TURNSTILE_SECRET_KEY!)}&response=${encodeURIComponent(turnstileResponse)}`,
-    });
-
-    const verifyData = await verifyResponse.json();
-
-    if (!verifyData.success) {
-      return { success: false, message: '', error: 'CAPTCHA verification failed. Please try again.' };
+  const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
+  if (turnstileSecret) {
+    const turnstileResponse = formData.get('cf-turnstile-response') as string;
+    if (!turnstileResponse) {
+      return { success: false, message: '', error: 'Please complete the CAPTCHA.' };
     }
-  } catch (error) {
-    console.error('Turnstile verification error:', error);
-    return { success: false, message: '', error: 'Failed to verify CAPTCHA.' };
+
+    try {
+      const verifyResponse = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: `secret=${encodeURIComponent(turnstileSecret)}&response=${encodeURIComponent(turnstileResponse)}`,
+      });
+
+      const verifyData = await verifyResponse.json();
+      if (!verifyData.success) {
+        return { success: false, message: '', error: 'CAPTCHA verification failed. Please try again.' };
+      }
+    } catch (error) {
+      console.error('Turnstile verification error:', error);
+      return { success: false, message: '', error: 'Failed to verify CAPTCHA.' };
+    }
+  }
+
+  const resendApiKey = process.env.RESEND_API_KEY;
+  if (!resendApiKey) {
+    console.info('Contact form inquiry received (RESEND_API_KEY not configured):', {
+      name,
+      email,
+      phone: phone || 'Not provided',
+      subject: subject || 'General Inquiry',
+      message,
+    });
+    return {
+      success: true,
+      message: 'Thank you! Your inquiry has been received. Our engineering team will contact you shortly.',
+      error: '',
+    };
   }
 
   try {
+    const resend = new Resend(resendApiKey);
     const data = await resend.emails.send({
-      from: 'Aqua Shakti Inquiries <onboarding@resend.dev>', // Fallback sender
-      to: 'info@aquashaktiipl.com',
+      from: 'Aqua Shakti Inquiries <onboarding@resend.dev>',
+      to: 'aquashakti99@gmail.com',
       subject: `New Inquiry: ${subject || 'General Inquiry'}`,
       replyTo: email,
       text: `

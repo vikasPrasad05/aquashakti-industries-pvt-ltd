@@ -1,0 +1,1552 @@
+/**
+ * 1. FIX: Ensure Full Screen Coverage and Centering
+ */
+.ajax-progress.ajax-progress-fullscreen {
+  /* *** THE FIX IS HERE *** */
+  position: fixed !important;
+  /* Force it to cover the entire browser viewport */
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100%;
+  height: 100%;
+  /* *** END FIX *** */
+
+  background: rgba(255, 255, 255, 0.5) !important;
+  /* Your desired translucent white background */
+  z-index: 10000;
+  /* Use a very high z-index to ensure it's on top */
+
+  /* Use Flexbox to easily center content (the logo/spinner) */
+  display: flex !important;
+  flex-direction: column;
+  /* Stack logo and text vertically */
+  justify-content: center !important;
+  /* Center horizontally */
+  align-items: center !important;
+  /* Center vertically */
+
+  /* Hide the original core content */
+  font-size: 0;
+  color: transparent;
+  text-indent: -9999px;
+  overflow: hidden;
+}
+
+/**
+ * 2. Inject the Logo/Image
+ * Use the ::before pseudo-element to hold your logo.
+ */
+.ajax-progress.ajax-progress-fullscreen::before {
+  content: '';
+  /* Must be present */
+  display: block;
+
+  /* --- Logo / Image Settings --- */
+  width: 50px;
+  /* Adjust size for your logo */
+  height: 50px;
+  /* Adjust size for your logo */
+  background-image: url('../assets/images/loading_logo.png');
+  /* <<< UPDATE THIS PATH! */
+  background-size: contain;
+  /* Ensure the image scales correctly */
+  background-repeat: no-repeat;
+  background-position: center;
+  /* --------------------------- */
+}
+
+/**
+ * 3. Hide the ::after element from the previous attempt
+ * if you don't want the "Loading Content..." message.
+ */
+.ajax-progress.ajax-progress-fullscreen::after {
+  content: "Loading...";
+  /* <<< YOUR CUSTOM TEXT HERE >>> */
+  display: block;
+
+  /* --- Text Styling --- */
+  font-size: 0.6rem;
+  color: #000 !important;
+  /* Black text */
+  font-weight: normal !important;
+  /* Bold text */
+  text-indent: 0 !important;
+  /* Crucial: Reset hidden indentation */
+  /* -------------------- */
+}
+
+/* abhijeet css end */
+
+.agm-information .agmcards .investor-video-link p {
+    padding-bottom: 22px;
+    padding-top: 5px;
+    background: url(../assets/images/video-play2.svg) no-repeat right -8px;
+    padding-right: 35px;
+}
+
+.policy-container .policy-card .policy-title.investor-video-link {
+    line-height: 20px;
+    flex: 1;
+    color: var(--black);
+    display: block;
+    background: url(../assets/images/video-play2.svg) no-repeat 98% center;
+    padding-right: 100px;
+    /* padding: 22px 20px */;
+    min-height: 82px;
+    display: grid;
+    align-items: center;
+    padding-right: 74px;
+    transition: 0.3s ease;
+    border-bottom: solid 1px rgba(0, 0, 0, 0.1);
+}
+
+.form-item--error-message .placeholder { opacity: 1 !important; background-color: transparent !important;}
+.form-item--error-message {
+    font-size: 12px;
+    background-color: #ed3438;
+    color: #fff;
+    padding: 3px 5px;
+    border-radius: 5px;
+    margin-left: 0px;
+    display: inline-block;
+	height: 22px;
+    overflow: hidden;
+}
+
+[data-drupal-messages] {
+    display: none !important;
+}
+
+.news-tv.tab-container a.nav-link {
+    color: #000;
+}
+
+.news-tv.tab-container a.nav-link.active {
+    background-color: #ed3438;
+    color: #fff;
+}
+
+
+.upload-resume .js-webform-document-file { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 20px; padding-bottom: 12px; border-bottom: 1px solid #c2c2c2; display: flex; justify-content: space-between; }
+.upload-resume label.webform-file-button:hover { background-color: #333; }
+.upload-resume label[for="edit-resume-upload"], .upload-resume label { display: none; }
+.upload-resume .webform-file-button-input { position: fixed; top: -1000px; width: auto; margin: 0; padding: 0; background: none; box-shadow: none;}
+.upload-resume label.webform-file-button { display: inline-block; position: relative; z-index: 100; margin: 0; padding: 5px 10px; border: none; border-radius: 5px; background-color: #000; color: #fff !important; font-size: 14px; line-height: 1.5; cursor: pointer; transition: background-color .2s ease; }
+.upload-resume div[role="contentinfo"], .upload-resume .js-webform-document-file input.js-form-submit{ width: auto; margin: 0 0 0 auto; padding: 5px 0; border: none; border-radius: 0; background: transparent; box-shadow: none; font-size: 14px; color: #000; cursor: pointer; }
+.upload-resume span.upload { display: block; margin-top: 10px; font-size: 12px; line-height: 1.4; color: #999; }
+
+
+
+
+#views-exposed-form-in-the-news-inthenews {
+    display: none !important;
+}
+
+#aboutUsBannerBotom {
+    padding-top: 200px !important;
+}
+
+.main-content .product_pdp_wrp .overview_lhs ul,
+.product_pdp_technical_data ul {
+    margin: 0px;
+    padding-left: 15px;
+}
+
+.main-content .product_pdp_wrp .overview_lhs ul li,
+.product_pdp_technical_data ul li {
+    font-size: var(--fs-16);
+    line-height: 1;
+    margin-bottom: 18px;
+    font-size: var(--fs-13);
+    line-height: 1.5;
+    font-weight: var(--font-weight-400);
+}
+
+.main-content .product_pdp_wrp .overview_lhs ul li::marker,
+.product_pdp_technical_data ul li::marker {
+    color: var(--red);
+}
+
+.letter-spacing-initial {
+    letter-spacing: initial !important;
+}
+
+ul.twocolumn{ display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0; list-style-position: inside; margin-bottom: 20px;}
+ul.threecolumn{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0; list-style-position: inside; margin-bottom: 20px;}
+ul.twocolumn li, ul.threecolumn li{ margin-bottom: 0px !important;}
+
+.basic-page{ margin-top:120px; padding-bottom: 40px; }
+.basic-page p{ font-size: var(--fs-18); margin-bottom: 15px; }
+.basic-page p a{ color:#000; text-decoration:underline !important; font-weight:500; }
+.basic-page p a:hover{ color:#ED3438; }
+.basic-page .subtit{ font-size:var(--fs-18); font-weight:600; margin-bottom: 5px; margin-top: 20px; margin-bottom: 15px; }
+.basic-page .list1 li{ list-style-type:disc; font-size: var(--fs-18); margin-bottom: 10px;font-weight: var(--font-weight-400); }
+.basic-page .list1 li ul{ margin-top: 8px; padding-left: 18px;font-weight: var(--font-weight-400); }
+.basic-page .list1 li strong, p strong{ font-weight:600 }
+.basic-page ol, .basic-page ul{ padding-left: 23px;}
+
+.accordion-body a, .accordion-body a:hover{ color: #f44336;}
+
+
+@media (min-width: 1600px) and (max-width: 1919px) {
+
+    .header .header-top .header_links a {
+        font-size: var(--fs-12);
+    }
+
+    .header .menu>ul>li>a,
+    .nav_panel__inner .col.nav_panel__right .mega_menu_lhs ul li a,
+    .nav_panel__inner .col.nav_panel__right .mega_menu_rhs .menu-list .menu-list-links ul li a {
+        font-size: 12px;
+    }
+
+    .nav_panel__inner .col.nav_panel__left .MegaMenuTop .MegaMenuTop-col .MegaMenuTitle p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .MegaMenuTitle h2, .MegaMenuTitle .mm_heading {
+        font-size: 24px;
+    }
+
+    .reachout {
+        font-size: var(--fs-12);
+    }
+
+    .nav_panel__inner .col.nav_panel__right .stanalon_img h5,     .nav_panel__inner .col.nav_panel__right .stanalon_img .head5 {
+        font-size: var(--fs-14);
+    }
+
+    .header {
+        height: 123px;
+    }
+
+    #inner-Product-banner {
+        margin-top: 135px;
+    }
+
+    #inner-Product-banner .container .bannerText h1 {
+        font-size: var(--fs-38);
+    }
+
+    #inner-Product-banner .container .bannerText .bannerDesc {
+        font-size: var(--fs-14);
+        line-height: 1.5;
+    }
+
+    .anchor_nav li a {
+        font-size: var(--fs-12);
+    }
+
+    .anchor-tagging-nav.sticky.scroll-up {
+        top: 122px;
+    }
+
+    .anchor_nav {
+        gap: 10px;
+        height: 25px;
+    }
+
+    .anchor-tagging-nav.sticky.scroll-up {
+        top: 122px;
+    }
+
+    .inner_intro_text_wrp .container .inner_intro_rhs p {
+        font-size: 16px;
+        line-height: 24px;
+    }
+
+    .info_numb_col4_wrp .container .infoNos h3 {
+        font-size: 46px;
+    }
+
+    .info_numb_col4_wrp .container .infoNos p {
+        font-size: 16px;
+    }
+
+    .challenges_wrp .container .challenges_inner_wrp .common_tile {
+        font-size: 34px;
+    }
+
+    .challenges_wrp .container .challenges_inner_wrp .challenge_bx .ttle {
+        font-size: 16px;
+    }
+
+    .challenges_wrp .container .challenges_inner_wrp .challenge_bx .ttle .numb {
+        font-size: 16px;
+        top: 0px;
+    }
+
+    .challenges_wrp .container .challenges_inner_wrp .challenge_bx .desc {
+        font-size: var(--fs-13);
+        line-height: 20px;
+    }
+
+    .challenges_wrp .container .challenges_inner_wrp .challenge_bx ol li,
+    .challenges_wrp .container .challenges_inner_wrp .challenge_bx ul li {
+        font-size: var(--fs-13);
+        line-height: 20px;
+    }
+
+    .common_tile {
+        font-size: 34px;
+    }
+
+    .inner_product_wrp .container .product_slider .swiper-wrapper .swiper-slide .procust_box .desc_wrp .ttle {
+        font-size: 20px;
+    }
+
+    .inner_product_wrp .container .product_slider .swiper-wrapper .swiper-slide .procust_box .desc_wrp .desc {
+        font-size: 13px;
+        line-height: 20px;
+    }
+
+    .right-dropdown-menu {
+        top: 35px;
+    }
+
+    .inner_services_wrp .container .top_wrp .serv_lhs .logo_grid p.sub-ttle,  .inner_services_wrp .container .top_wrp .serv_lhs .logo_grid h3.sub-ttle {
+        font-size: 22px;
+    }
+
+    .inner_services_wrp .container .top_wrp .serv_lhs p {
+        font-size: 16px;
+        line-height: 24px;
+    }
+
+    .common-cta {
+        font-size: 14px;
+    }
+
+    .inner_services_wrp .container .bottom_wrp .btm_rhs .serv_box p {
+        font-size: 16px;
+        max-width: 70%;
+    }
+
+    .inner_services_wrp .container .bottom_wrp .btm_lhs .ttle {
+        font-size: 20px;
+    }
+
+    .inner_services_wrp .container .bottom_wrp .btm_rhs .serv_box .icn {
+        width: fit-content;
+    }
+
+    .inner_services_wrp .container .bottom_wrp .btm_rhs .serv_box .icn img {
+        width: 50px;
+        height: auto;
+    }
+
+    .content h2, .content h4 {
+        font-size: var(--fs-22);
+    }
+
+    .horiz-card p {
+        font-size: var(--fs-14);
+        line-height: 1.5;
+    }
+
+    .horiz-card h6, .horiz-card h3{
+        font-size: var(--fs-18);
+    }
+
+    .industries_wrp .container .indus_column_wrp, .industries_wrp .container .indus_column_wrp h3 {
+        font-size: var(--fs-16);
+    }
+
+    .industries_wrp .container .indus_column_wrp img {
+        margin: 0 auto;
+        display: block;
+        max-width: fit-content;
+        height: 35px;
+    }
+
+    .inner_case_study_resources_wrp .tab__item {
+        font-size: 16px;
+    }
+
+    .inner_case_study_resources_wrp .tab__content-item .case_study_slider .case_bx .desc_wrp .sec_ttle,
+    .inner_case_study_resources_wrp .tab__content-item .blog_slider .case_bx .desc_wrp .sec_ttle {
+        font-size: var(--fs-14);
+    }
+
+    .inner_case_study_resources_wrp .tab__content-item .case_study_slider .case_bx .desc_wrp .ttle,
+    .inner_case_study_resources_wrp .tab__content-item .blog_slider .case_bx .desc_wrp .ttle {
+        font-size: var(--fs-16);
+        line-height: 1.3;
+    }
+
+    .inner_intro_text_wrp .container .inner_intro_lhs .common_tile {
+        font-size: 32px;
+        line-height: 1.3;
+    }
+
+    /* steam-boilers */
+
+    .inner-intro-with-img-wrp .container .inner-intro-with-img-lhs .common_tile {
+        font-size: 24px;
+    }
+
+    .inner-intro-with-img-wrp .container .inner-intro-with-img-lhs p {
+        font-size: var(--fs-14);
+        line-height: 20px;
+    }
+
+    .fill-button {
+        font-size: 13px;
+        padding: 15px 15px;
+    }
+
+    .product-title {
+        font-size: 18px;
+    }
+
+    .product-description {
+        font-size: var(--fs-13);
+    }
+
+
+    /* steam-boilers */
+
+    /* shellmax */
+
+    .product_intro_wrp .product_intro_lhs .product_name {
+        font-size: 30px;
+    }
+
+    .product_intro_wrp .product_intro_lhs .product_sub_ttle {
+        font-size: 20px;
+        max-width: 80%;
+    }
+
+    .cloud_tag {
+        padding: 8px 20px;
+        font-size: var(--fs-13);
+    }
+
+    .product_intro_wrp .product_intro_lhs a.submit_cta {
+        font-size: 13px;
+        height: 42px;
+        width: 200px;
+    }
+
+    .product_pdp_overview .overview_lhs .ttle {
+        font-size: 20px;
+        line-height: 1.3;
+        margin-bottom: 10px;
+    }
+
+    .product_pdp_overview .overview_lhs .desc {
+        font-size: var(--fs-13);
+        line-height: 1.5;
+    }
+
+    .product_pdp_wrp .pdp_lhs .anchor_nav li a {
+        font-size: var(--fs-13);
+    }
+
+    .product_pdp_technical_data {
+        padding: 30px 30px;
+    }
+
+    .product_pdp_technical_data .ttle {
+        font-size: 24px;
+        line-height: 1.3;
+        margin-bottom: 10px;
+    }
+
+    .product_pdp_technical_data .desc {
+        font-size: var(--fs-13);
+        line-height: 1.5;
+    }
+
+    .product_pdp_technical_data .info_numb .top_desc {
+        font-size: var(--fs-13);
+    }
+
+    .product_pdp_technical_data .info_numb .numb {
+        font-size: var(--fs-24);
+    }
+
+    .product_pdp_technical_data .info_numb .btm_desc {
+        font-size: 13px;
+        line-height: 1.3;
+    }
+
+    .product_pdp_product_features .common_tile {
+        font-size: 24px;
+    }
+
+    .product_pdp_product_features .pf_box .icn_cvr img {
+        height: 40px;
+    }
+
+    .product_pdp_product_features .pf_box .desc_cvr .ttle {
+        font-size: var(--fs-16);
+        max-width: 80%;
+        min-height: 42px;
+        line-height: 1.3;
+    }
+
+    .product_pdp_wrp .pdp_lhs .anchor_nav li a {
+        padding: 6px 0px;
+    }
+
+    .product_pdp_product_features .pf_box .desc_cvr .desc {
+        font-size: var(--fs-14);
+    }
+
+    /* shellmax */
+
+
+    /* water-and-waste-solutions */
+    .offerings-wrap .anchor_nav li a {
+        font-size: var(--fs-14);
+        padding: 10px 20px 10px 0px;
+    }
+
+    .offerings-wrap .anchor_nav {
+        gap: 0px 10px;
+    }
+
+    .offerings-wrap .grey_text_container {
+        padding: 30px;
+    }
+
+    .offerings-wrap .grey_text_container h2,     .offerings-wrap .grey_text_container h3 {
+        font-size: 24px;
+        line-height: 1.3;
+        margin-bottom: 10px;
+    }
+
+    .offerings-wrap .grey_text_container p {
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.5;
+    }
+
+    .service_slider_wrapper .desc_wrp2 .ttle {
+        font-size: 20px;
+    }
+
+    .service_slider_wrapper .desc_wrp2 .desc {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    /* water-and-waste-solutions */
+
+    /* water treatment solutions */
+    .salient_features_wrap ul li {
+        font-size: 13px;
+        font-weight: 300;
+        padding-top: 5px;
+    }
+
+    .discover-btn {
+        font-size: var(--fs-13);
+    }
+
+    /* water treatment solutions */
+
+    /* clerifiers */
+    .clarifiers-products .clarifiers-Card .clarifiers-Card-content h3 {
+        position: relative;
+        font-size: var(--fs-20);
+        margin-bottom: 10px;
+    }
+
+    .clarifiers-products .clarifiers-Card .clarifiers-Card-content p {
+        font-size: var(--fs-14);
+        line-height: 1.5;
+    }
+
+    .clarifiers-products .clarifiers-Card .clarifiers-Card-content h4 {
+        position: relative;
+        font-size: var(--fs-20);
+    }
+
+    .clarifiers-products .clarifiers-Card .clarifiers-Card-content .red-dots-pointer li {
+        font-size: var(--fs-14);
+        line-height: 1.5;
+        margin-bottom: 5px;
+    }
+
+    /* clerifiers */
+
+
+}
+
+@media only screen and (min-width: 1400px)and (max-width: 1599px) {
+
+    .header .header-top .header_links a {
+        font-size: var(--fs-12);
+    }
+
+    .header .menu>ul>li>a,
+    .nav_panel__inner .col.nav_panel__right .mega_menu_lhs ul li a,
+    .nav_panel__inner .col.nav_panel__right .mega_menu_rhs .menu-list .menu-list-links ul li a {
+        font-size: 12px;
+    }
+
+    .nav_panel__inner .col.nav_panel__left .MegaMenuTop .MegaMenuTop-col .MegaMenuTitle p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .MegaMenuTitle h2, .MegaMenuTitle .mm_heading {
+        font-size: 24px;
+    }
+
+    .reachout {
+        font-size: var(--fs-12);
+    }
+
+    .nav_panel__inner .col.nav_panel__right .stanalon_img h5,     .nav_panel__inner .col.nav_panel__right .stanalon_img .head5 {
+        font-size: var(--fs-14);
+    }
+
+    .header {
+        height: 123px;
+    }
+
+    #inner-Product-banner {
+        margin-top: 135px;
+    }
+
+    #inner-Product-banner .container .bannerText h1 {
+        font-size: var(--fs-38);
+    }
+
+    #inner-Product-banner .container .bannerText .bannerDesc {
+        font-size: var(--fs-14);
+        line-height: 1.5;
+    }
+
+    .anchor_nav li a {
+        font-size: var(--fs-12);
+    }
+
+    .anchor-tagging-nav.sticky.scroll-up {
+        top: 122px;
+    }
+
+    .anchor_nav {
+        gap: 10px;
+        height: 25px;
+    }
+
+    .anchor-tagging-nav.sticky.scroll-up {
+        top: 122px;
+    }
+
+    .inner_intro_text_wrp .container .inner_intro_rhs p {
+        font-size: 16px;
+        line-height: 24px;
+    }
+
+    .info_numb_col4_wrp .container .infoNos h3 {
+        font-size: 46px;
+    }
+
+    .info_numb_col4_wrp .container .infoNos p {
+        font-size: 16px;
+    }
+
+    .challenges_wrp .container .challenges_inner_wrp .common_tile {
+        font-size: 34px;
+    }
+
+    .challenges_wrp .container .challenges_inner_wrp .challenge_bx .ttle {
+        font-size: 16px;
+    }
+
+    .challenges_wrp .container .challenges_inner_wrp .challenge_bx .ttle .numb {
+        font-size: 16px;
+        top: 0px;
+    }
+
+    .challenges_wrp .container .challenges_inner_wrp .challenge_bx .desc {
+        font-size: var(--fs-13);
+        line-height: 20px;
+    }
+
+    .challenges_wrp .container .challenges_inner_wrp .challenge_bx ol li,
+    .challenges_wrp .container .challenges_inner_wrp .challenge_bx ul li {
+        font-size: var(--fs-13);
+        line-height: 20px;
+    }
+
+    .common_tile {
+        font-size: 34px;
+    }
+
+    .inner_product_wrp .container .product_slider .swiper-wrapper .swiper-slide .procust_box .desc_wrp .ttle {
+        font-size: 20px;
+    }
+
+    .inner_product_wrp .container .product_slider .swiper-wrapper .swiper-slide .procust_box .desc_wrp .desc {
+        font-size: 13px;
+        line-height: 20px;
+    }
+
+    .right-dropdown-menu {
+        top: 35px;
+    }
+
+    .inner_services_wrp .container .top_wrp .serv_lhs .logo_grid p.sub-ttle, .inner_services_wrp .container .top_wrp .serv_lhs .logo_grid h3.sub-ttle {
+        font-size: 22px;
+    }
+
+    .inner_services_wrp .container .top_wrp .serv_lhs p {
+        font-size: 16px;
+        line-height: 24px;
+    }
+
+    .common-cta {
+        font-size: 14px;
+    }
+
+    .inner_services_wrp .container .bottom_wrp .btm_rhs .serv_box p {
+        font-size: 16px;
+        max-width: 70%;
+    }
+
+    .inner_services_wrp .container .bottom_wrp .btm_lhs .ttle {
+        font-size: 20px;
+    }
+
+    .inner_services_wrp .container .bottom_wrp .btm_rhs .serv_box .icn {
+        width: fit-content;
+    }
+
+    .inner_services_wrp .container .bottom_wrp .btm_rhs .serv_box .icn img {
+        width: 50px;
+        height: auto;
+    }
+
+    .content h2, .content h4 {
+        font-size: var(--fs-22);
+    }
+
+    .horiz-card p {
+        font-size: var(--fs-14);
+        line-height: 1.5;
+    }
+
+    .horiz-card h6, .horiz-card h3 {
+        font-size: var(--fs-18);
+    }
+
+    .industries_wrp .container .indus_column_wrp, .industries_wrp .container .indus_column_wrp h3 {
+        font-size: var(--fs-16);
+    }
+
+    .industries_wrp .container .indus_column_wrp img {
+        margin: 0 auto;
+        display: block;
+        max-width: fit-content;
+        height: 35px;
+    }
+
+    .inner_case_study_resources_wrp .tab__item {
+        font-size: 16px;
+    }
+
+    .inner_case_study_resources_wrp .tab__content-item .case_study_slider .case_bx .desc_wrp .sec_ttle,
+    .inner_case_study_resources_wrp .tab__content-item .blog_slider .case_bx .desc_wrp .sec_ttle {
+        font-size: var(--fs-14);
+    }
+
+    .inner_case_study_resources_wrp .tab__content-item .case_study_slider .case_bx .desc_wrp .ttle,
+    .inner_case_study_resources_wrp .tab__content-item .blog_slider .case_bx .desc_wrp .ttle {
+        font-size: var(--fs-16);
+        line-height: 1.3;
+    }
+
+    .inner_intro_text_wrp .container .inner_intro_lhs .common_tile {
+        font-size: 32px;
+        line-height: 1.3;
+    }
+
+    /* steam-boilers */
+
+    .inner-intro-with-img-wrp .container .inner-intro-with-img-lhs .common_tile {
+        font-size: 24px;
+    }
+
+    .inner-intro-with-img-wrp .container .inner-intro-with-img-lhs p {
+        font-size: var(--fs-14);
+        line-height: 20px;
+    }
+
+    .fill-button {
+        font-size: 13px;
+        padding: 15px 15px;
+    }
+
+    .product-title {
+        font-size: 18px;
+    }
+
+    .product-description {
+        font-size: var(--fs-13);
+    }
+
+
+    /* steam-boilers */
+
+    /* shellmax */
+
+    .product_intro_wrp .product_intro_lhs .product_name {
+        font-size: 30px;
+    }
+
+    .product_intro_wrp .product_intro_lhs .product_sub_ttle {
+        font-size: 20px;
+        max-width: 80%;
+    }
+
+    .cloud_tag {
+        padding: 8px 20px;
+        font-size: var(--fs-13);
+    }
+
+    .product_intro_wrp .product_intro_lhs a.submit_cta {
+        font-size: 13px;
+        height: 42px;
+        width: 200px;
+    }
+
+    .product_pdp_overview .overview_lhs .ttle {
+        font-size: 20px;
+        line-height: 1.3;
+        margin-bottom: 10px;
+    }
+
+    .product_pdp_overview .overview_lhs .desc {
+        font-size: var(--fs-13);
+        line-height: 1.5;
+    }
+
+    .product_pdp_wrp .pdp_lhs .anchor_nav li a {
+        font-size: var(--fs-13);
+    }
+
+    .product_pdp_technical_data {
+        padding: 30px 30px;
+    }
+
+    .product_pdp_technical_data .ttle {
+        font-size: 24px;
+        line-height: 1.3;
+        margin-bottom: 10px;
+    }
+
+    .product_pdp_technical_data .desc {
+        font-size: var(--fs-13);
+        line-height: 1.5;
+    }
+
+    .product_pdp_technical_data .info_numb .top_desc {
+        font-size: var(--fs-13);
+    }
+
+    .product_pdp_technical_data .info_numb .numb {
+        font-size: var(--fs-24);
+    }
+
+    .product_pdp_technical_data .info_numb .btm_desc {
+        font-size: 13px;
+        line-height: 1.3;
+    }
+
+    .product_pdp_product_features .common_tile {
+        font-size: 24px;
+    }
+
+    .product_pdp_product_features .pf_box .icn_cvr img {
+        height: 40px;
+    }
+
+    .product_pdp_product_features .pf_box .desc_cvr .ttle {
+        font-size: var(--fs-16);
+        max-width: 80%;
+        min-height: 42px;
+        line-height: 1.3;
+    }
+
+    .product_pdp_wrp .pdp_lhs .anchor_nav li a {
+        padding: 6px 0px;
+    }
+
+    .product_pdp_product_features .pf_box .desc_cvr .desc {
+        font-size: var(--fs-14);
+    }
+
+    /* shellmax */
+
+
+    /* water-and-waste-solutions */
+    .offerings-wrap .anchor_nav li a {
+        font-size: var(--fs-14);
+        padding: 10px 20px 10px 0px;
+    }
+
+    .offerings-wrap .anchor_nav {
+        gap: 0px 10px;
+    }
+
+    .offerings-wrap .grey_text_container {
+        padding: 30px;
+    }
+
+    .offerings-wrap .grey_text_container h2, .offerings-wrap .grey_text_container h3 {
+        font-size: 24px;
+        line-height: 1.3;
+        margin-bottom: 10px;
+    }
+
+    .offerings-wrap .grey_text_container p {
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.5;
+    }
+
+    .service_slider_wrapper .desc_wrp2 .ttle {
+        font-size: 20px;
+    }
+
+    .service_slider_wrapper .desc_wrp2 .desc {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    /* water-and-waste-solutions */
+
+    /* water treatment solutions */
+    .salient_features_wrap ul li {
+        font-size: 13px;
+        font-weight: 300;
+        padding-top: 5px;
+    }
+
+    .discover-btn {
+        font-size: var(--fs-13);
+    }
+
+    /* water treatment solutions */
+
+    /* clerifiers */
+    .clarifiers-products .clarifiers-Card .clarifiers-Card-content h3 {
+        position: relative;
+        font-size: var(--fs-20);
+        margin-bottom: 10px;
+    }
+
+    .clarifiers-products .clarifiers-Card .clarifiers-Card-content p {
+        font-size: var(--fs-14);
+        line-height: 1.5;
+    }
+
+    .clarifiers-products .clarifiers-Card .clarifiers-Card-content h4 {
+        position: relative;
+        font-size: var(--fs-20);
+    }
+
+    .clarifiers-products .clarifiers-Card .clarifiers-Card-content .red-dots-pointer li {
+        font-size: var(--fs-14);
+        line-height: 1.5;
+        margin-bottom: 5px;
+    }
+
+    /* clerifiers */
+
+
+}
+
+@media only screen and (min-width: 1200px)and (max-width: 1399px) {
+
+    .header .header-top .header_links a {
+        font-size: var(--fs-12);
+    }
+
+    .header .menu>ul>li>a,
+    .nav_panel__inner .col.nav_panel__right .mega_menu_lhs ul li a,
+    .nav_panel__inner .col.nav_panel__right .mega_menu_rhs .menu-list .menu-list-links ul li a {
+        font-size: 12px;
+    }
+
+    .nav_panel__inner .col.nav_panel__left .MegaMenuTop .MegaMenuTop-col .MegaMenuTitle p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .MegaMenuTitle h2, .MegaMenuTitle .mm_heading {
+        font-size: 24px;
+    }
+
+    .reachout {
+        font-size: var(--fs-12);
+    }
+
+    .nav_panel__inner .col.nav_panel__right .stanalon_img h5,     .nav_panel__inner .col.nav_panel__right .stanalon_img .head5 {
+        font-size: var(--fs-14);
+    }
+
+    .header {
+        height: 123px;
+    }
+
+    #inner-Product-banner {
+        margin-top: 135px;
+    }
+
+    #inner-Product-banner .container .bannerText h1 {
+        font-size: var(--fs-36);
+    }
+
+    #inner-Product-banner .container .bannerText .bannerDesc {
+        font-size: var(--fs-13);
+        line-height: 1.5;
+    }
+
+    .anchor_nav li a {
+        font-size: var(--fs-12);
+    }
+
+    .anchor-tagging-nav.sticky.scroll-up {
+        top: 122px;
+    }
+
+    .anchor_nav {
+        gap: 10px;
+        height: 25px;
+    }
+
+    .anchor-tagging-nav.sticky.scroll-up {
+        top: 122px;
+    }
+
+    .inner_intro_text_wrp .container .inner_intro_rhs p {
+        font-size: 14px;
+        line-height: 20px;
+    }
+
+    .info_numb_col4_wrp .container .infoNos h3 {
+        font-size: 42px;
+    }
+
+    .info_numb_col4_wrp .container .infoNos p {
+        font-size: 14px;
+    }
+
+    .challenges_wrp .container .challenges_inner_wrp .common_tile {
+        font-size: 30px;
+    }
+
+    .challenges_wrp .container .challenges_inner_wrp .challenge_bx .ttle {
+        font-size: 16px;
+    }
+
+    .challenges_wrp .container .challenges_inner_wrp .challenge_bx .ttle .numb {
+        font-size: 16px;
+        top: 0px;
+    }
+
+    .challenges_wrp .container .challenges_inner_wrp .challenge_bx .desc {
+        font-size: var(--fs-13);
+        line-height: 20px;
+    }
+
+    .challenges_wrp .container .challenges_inner_wrp .challenge_bx ol li,
+    .challenges_wrp .container .challenges_inner_wrp .challenge_bx ul li {
+        font-size: var(--fs-13);
+        line-height: 20px;
+    }
+
+    .common_tile {
+        font-size: 30px;
+    }
+
+    .inner_product_wrp .container .product_slider .swiper-wrapper .swiper-slide .procust_box .desc_wrp .ttle {
+        font-size: 20px;
+    }
+
+    .inner_product_wrp .container .product_slider .swiper-wrapper .swiper-slide .procust_box .desc_wrp .desc {
+        font-size: 13px;
+        line-height: 20px;
+    }
+
+    .right-dropdown-menu {
+        top: 35px;
+    }
+
+    .inner_services_wrp .container .top_wrp .serv_lhs .logo_grid p.sub-ttle, .inner_services_wrp .container .top_wrp .serv_lhs .logo_grid h3.sub-ttle {
+        font-size: 22px;
+    }
+
+    .inner_services_wrp .container .top_wrp .serv_lhs p {
+        font-size: 14px;
+        line-height: 22px;
+    }
+
+    .common-cta {
+        font-size: 13px;
+    }
+
+    .inner_services_wrp .container .bottom_wrp .btm_rhs .serv_box p {
+        font-size: 14px;
+        max-width: 70%;
+    }
+
+    .inner_services_wrp .container .bottom_wrp .btm_lhs .ttle {
+        font-size: 20px;
+    }
+
+    .inner_services_wrp .container .bottom_wrp .btm_rhs .serv_box .icn {
+        width: fit-content;
+    }
+
+    .inner_services_wrp .container .bottom_wrp .btm_rhs .serv_box .icn img {
+        max-width: 50px;
+        height: auto;
+    }
+
+    .content h2, .content h4{
+        font-size: var(--fs-20);
+    }
+
+    .horiz-card p {
+        font-size: var(--fs-13);
+        line-height: 1.5;
+    }
+
+    .horiz-card h6, .horiz-card h3 {
+        font-size: var(--fs-18);
+    }
+
+    .industries_wrp .container .indus_column_wrp, .industries_wrp .container .indus_column_wrp h3 {
+        font-size: var(--fs-14);
+    }
+
+    .industries_wrp .container .indus_column_wrp img {
+        margin: 0 auto;
+        display: block;
+        max-width: fit-content;
+        height: 35px;
+    }
+
+    .inner_case_study_resources_wrp .tab__item {
+        font-size: 16px;
+    }
+
+    .inner_case_study_resources_wrp .tab__content-item .case_study_slider .case_bx .desc_wrp .sec_ttle,
+    .inner_case_study_resources_wrp .tab__content-item .blog_slider .case_bx .desc_wrp .sec_ttle {
+        font-size: var(--fs-13);
+    }
+
+    .inner_case_study_resources_wrp .tab__content-item .case_study_slider .case_bx .desc_wrp .ttle,
+    .inner_case_study_resources_wrp .tab__content-item .blog_slider .case_bx .desc_wrp .ttle {
+        font-size: var(--fs-16);
+        line-height: 1.3;
+    }
+
+    /* steam-boilers */
+
+    .inner-intro-with-img-wrp .container .inner-intro-with-img-lhs .common_tile {
+        font-size: 24px;
+    }
+
+    .inner-intro-with-img-wrp .container .inner-intro-with-img-lhs p {
+        font-size: var(--fs-14);
+        line-height: 20px;
+    }
+
+    .fill-button {
+        font-size: 13px;
+        padding: 15px 15px;
+    }
+
+    .product-title {
+        font-size: 18px;
+    }
+
+    .product-description {
+        font-size: var(--fs-13);
+    }
+
+
+    /* steam-boilers */
+
+    /* shellmax */
+
+    .product_intro_wrp .product_intro_lhs .product_name {
+        font-size: 30px;
+    }
+
+    .product_intro_wrp .product_intro_lhs .product_sub_ttle {
+        font-size: 20px;
+        max-width: 85%;
+    }
+
+    .cloud_tag {
+        padding: 8px 20px;
+        font-size: var(--fs-13);
+    }
+
+    .product_intro_wrp .product_intro_lhs a.submit_cta {
+        font-size: 13px;
+        height: 42px;
+        width: 200px;
+    }
+
+    .product_pdp_overview .overview_lhs .ttle {
+        font-size: 20px;
+        line-height: 1.3;
+        margin-bottom: 10px;
+    }
+
+    .product_pdp_overview .overview_lhs .desc {
+        font-size: var(--fs-13);
+        line-height: 1.5;
+    }
+
+    .product_pdp_wrp .pdp_lhs .anchor_nav li a {
+        font-size: var(--fs-13);
+    }
+
+    .product_pdp_technical_data {
+        padding: 30px 30px;
+    }
+
+    .product_pdp_technical_data .ttle {
+        font-size: 24px;
+        line-height: 1.3;
+        margin-bottom: 10px;
+    }
+
+    .product_pdp_technical_data .desc {
+        font-size: var(--fs-13);
+        line-height: 1.5;
+    }
+
+    .product_pdp_technical_data .info_numb .top_desc {
+        font-size: var(--fs-13);
+    }
+
+    .product_pdp_technical_data .info_numb .numb {
+        font-size: var(--fs-24);
+    }
+
+    .product_pdp_technical_data .info_numb .btm_desc {
+        font-size: 13px;
+        line-height: 1.3;
+    }
+
+    .product_pdp_product_features .common_tile {
+        font-size: 24px;
+    }
+
+    .product_pdp_product_features .pf_box .icn_cvr img {
+        height: 40px;
+    }
+
+    .product_pdp_product_features .pf_box .desc_cvr .ttle {
+        font-size: var(--fs-16);
+        max-width: 80%;
+        min-height: 42px;
+        line-height: 1.3;
+    }
+
+    .product_pdp_wrp .pdp_lhs .anchor_nav li a {
+        padding: 6px 0px;
+    }
+
+    .product_pdp_product_features .pf_box .desc_cvr .desc {
+        font-size: var(--fs-13);
+    }
+
+    /* shellmax */
+
+
+    /* water-and-waste-solutions */
+    .offerings-wrap .anchor_nav li a {
+        font-size: var(--fs-13);
+        padding: 10px 15px 10px 0px;
+    }
+
+    .offerings-wrap .anchor_nav {
+        gap: 0px 10px;
+    }
+
+    .offerings-wrap .grey_text_container {
+        padding: 30px;
+    }
+
+    .offerings-wrap .grey_text_container h2, .offerings-wrap .grey_text_container h3 {
+        font-size: 20px;
+        line-height: 1.3;
+        margin-bottom: 10px;
+    }
+
+    .offerings-wrap .grey_text_container p {
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.5;
+    }
+
+    .service_slider_wrapper .desc_wrp2 .ttle {
+        font-size: 18px;
+    }
+
+    .service_slider_wrapper .desc_wrp2 .desc {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    /* water-and-waste-solutions */
+
+    /* water treatment solutions */
+    .salient_features_wrap ul li {
+        font-size: 13px;
+        font-weight: 300;
+        padding-top: 5px;
+    }
+
+    .discover-btn {
+        font-size: var(--fs-13);
+    }
+
+    /* water treatment solutions */
+
+    /* clerifiers */
+    .clarifiers-products .clarifiers-Card .clarifiers-Card-content h3 {
+        position: relative;
+        font-size: var(--fs-18);
+        margin-bottom: 10px;
+    }
+
+    .clarifiers-products .clarifiers-Card .clarifiers-Card-content p {
+        font-size: var(--fs-13);
+        line-height: 1.5;
+    }
+
+    .clarifiers-products .clarifiers-Card .clarifiers-Card-content h4 {
+        position: relative;
+        font-size: var(--fs-18);
+    }
+
+    .clarifiers-products .clarifiers-Card .clarifiers-Card-content .red-dots-pointer li {
+        font-size: var(--fs-13);
+        line-height: 1.5;
+        margin-bottom: 5px;
+    }
+
+
+
+
+
+    .result-card {
+        border-radius: 5px;
+        padding: 23px 15px;
+    }
+
+    .result-card h3 {
+        font-size: 22px;
+    }
+
+    .result-list li a {
+        font-weight: 400;
+        background-size: 14px;
+        font-size: 12px;
+    }
+
+    audio {
+        /* filter: contrast(99%) invert(12%); */
+        width: 100%;
+        height: 27px;
+    }
+
+    audio::-webkit-media-controls-current-time-display,
+    audio::-webkit-media-controls-panel,
+    audio::-webkit-media-controls-play-button,
+    audio::-webkit-media-controls-time-remaining-display,
+    audio::-webkit-media-controls-play-button {
+        font-size: 10px !important;
+    }
+
+    audio::-webkit-media-controls-volume-control-container,
+    audio::-webkit-media-controls-play-button {
+        transform: scale(0.7);
+        /* shrink only volume section */
+        transform-origin: center;
+    }
+
+    /* Volume slider itself */
+    audio::-webkit-media-controls-volume-slider {
+        transform: scale(0.7);
+    }
+
+    #inner-Product-banner .container .bannerText {
+        width: 400px;
+    }
+
+    .inner_intro_text_wrp .container .inner_intro_lhs .common_tile {
+        font-size: 36px;
+        line-height: 42px;
+        font-weight: 500;
+    }
+
+    .investors-policies .policy-container .policy-card .policy-title {
+        line-height: 16px;
+        padding: 10px 20px;
+        height: 68px;
+        background-size: 35px;
+        padding-right: 60px;
+    }
+
+    .latestReportMid .latestReportTitle {
+        font-size: 22px;
+    }
+
+    .latestReportMid p {
+        font-size: 14px;
+    }
+
+    .policy-container .policy-card .policy-title {
+        font-size: var(--fs-14);
+    }
+
+    .Red-fill-button,
+    .White-fill-button {
+        font-size: 14px;
+        padding: 20px 30px;
+    }
+
+
+    /* clerifiers */
+
+}
+
+@media only screen and (min-device-width: 768px)and (max-device-width: 1024px)and (orientation: landscape) {}
+
+@media only screen and (min-device-width: 768px)and (max-device-width: 1024px)and (orientation: portrait) {}
+
+@media(min-width: 320px)and (max-width: 767px) {
+
+	ul.twocolumn, ul.threecolumn{ grid-template-columns: repeat(1, 1fr); }
+	.basic-page{ margin-top:80px; padding-bottom: 40px; }
+	.basic-page p{ font-size: var(--fs-14); margin-bottom: 15px; }
+	.basic-page .subtit{ font-size:var(--fs-14); font-weight:600; margin-bottom: 5px; margin-top: 20px; margin-bottom: 15px; }
+	.basic-page .list1 li{ list-style-type:disc; font-size: var(--fs-14); margin-bottom: 10px;font-weight: var(--font-weight-400); }
+
+    p {
+        font-size: var(--fs-14);
+        line-height: 24px;
+    }
+
+    .inner-intro-with-img-wrp .inner-intro-with-img-lhs {
+        padding-right: 0px;
+    }
+
+    .fill-button {
+        font-size: var(--fs-13);
+        padding: 10px 9px;
+        margin-right: 0px;
+    }
+
+    .tab_pill_item a {
+        color: #000;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 1.5;
+        display: inline-block;
+    }
+
+    .tab_pill_item {
+        flex: 0 0 auto;
+        width: 50%;
+        padding: 10px !important;
+        text-align: center;
+    }
+
+    .offering_product_tabs {
+        overflow-x: hidden;
+        justify-content: start !important;
+    }
+
+    .products-filter-wrap .product-title {
+        font-size: 16px;
+        line-height: 1.4;
+    }
+
+    .discover-btn {
+        font-size: var(--fs-14);
+    }
+
+    .product-card {
+        max-width: 100%;
+        margin-bottom: 0px;
+        margin-top: 0px;
+        padding-left: 0px !important;
+        padding-right: 0px !important;
+    }
+
+    .salient-features h2 span {
+        display: inline-block;
+        background-color: var(--White);
+        padding: 5px 0px;
+    }
+
+    .clarifiers-products .swiper-button-next,
+    .clarifiers-products .swiper-button-prev {
+        background-color: #fff;
+        top: 5px;
+        transform: scale(0.8);
+    }
+
+    .clarifiers-products .clarifiers-Card .clarifiers-Card-content .red-dots-pointer li {
+        font-size: var(--fs-13);
+        line-height: 1.5;
+        margin-bottom: 5px;
+    }
+
+    .clarifiers-products .clarifiers-Card .clarifiers-Card-content p {
+        font-size: var(--fs-13);
+        line-height: 1.5;
+    }
+
+
+    .product_pdp_wrp {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .product_intro_wrp .product_intro_lhs .product_sub_ttle {
+        font-size: 20px;
+        letter-spacing: -0.03rem;
+    }
+
+    .product_pdp_overview .overview_lhs .ttle {
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+
+    .inner_product_wrp .container .product_slider .product-next,
+    .inner_product_wrp .container .product_slider .product-prev {
+        width: 35px;
+        height: 35px;
+        background-size: cover;
+        top: 33px;
+    }
+
+    .product_pdp_overview .overview_lhs .ttle {
+        font-size: 16px;
+        margin-bottom: 10px;
+        margin-top: 20px;
+    }
+
+
+}

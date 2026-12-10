@@ -1,185 +1,175 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import ContactForm from "./ContactForm";
 
 export const metadata: Metadata = {
-  title: "Contact Us — Get a Free Quote for Water Treatment Solutions",
+  title: "Contact Us — Get a Free Water Treatment Quote",
   description:
-    "Contact Aqua Shakti Industries in Vapi, Gujarat for water treatment plant inquiries. Call +91-6356008844 or email info@aquashaktiipl.com / info@aquashaktiindustries.com. ISO 9001:2015 certified.",
+    "Contact Aqua Shakti Industries in Vapi, Gujarat for Industrial RO Plants, STP, ETP, DM Plants, Water Softeners, Spares & Water Treatment Chemicals. Call +91-6356008844.",
   alternates: { canonical: "/contact" },
   openGraph: {
-    title: "Contact Aqua Shakti Industries — Water Treatment Experts",
-    description: "Get a free consultation for RO, STP, ETP & Boiler plants. Located in Vapi, Gujarat.",
-    url: "https://www.aquashaktiipl.com/contact",
+    title: "Contact Aqua Shakti Industries",
+    description:
+      "Reach our Vapi, Gujarat engineering & sales desk for customized industrial water treatment solutions.",
+    url: "https://www.aquashakti.in/contact",
   },
 };
 
-export default function Contact() {
+export default function ContactPage() {
   return (
-    <div className="page-content" style={{ background: "#fbf9f4", padding: "20px 0 60px 0" }}>
-      <div className="container">
-        
-        {/* Clean Page Title */}
-        <h1 className="page-title" style={{ color: "#0b3c26", margin: "0 0 24px 0" }}>
-          Contact Us
-        </h1>
-
-        {/* Perfectly Aligned 2-Column Grid */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))",
-            gap: "28px",
-            alignItems: "stretch"
-          }}
-        >
-          {/* Left Column: Head Office & Contact Details Card */}
-          <div
-            style={{
-              background: "#ffffff",
-              borderRadius: "16px",
-              padding: "28px 24px",
-              border: "1px solid #e5dec9",
-              boxShadow: "0 10px 30px rgba(11, 60, 38, 0.06)",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between"
-            }}
-          >
-            <div>
-              <h2
-                style={{
-                  fontSize: "24px",
-                  fontWeight: 800,
-                  color: "#0b3c26",
-                  margin: "0 0 16px 0",
-                  fontFamily: "'Inter', sans-serif"
-                }}
-              >
-                Head Office
-              </h2>
-              <p
-                style={{
-                  fontSize: "15px",
-                  lineHeight: "1.7",
-                  color: "#334155",
-                  margin: "0 0 28px 0"
-                }}
-              >
-                <strong style={{ color: "#0b3c26" }}>Aqua Shakti Industries</strong><br />
-                Vapi Timber Compound, Opp. Chandralok Tower,<br />
-                Nr. D Mart, Chanod, G.I.D.C.,<br />
-                VAPI - 396 195, Gujarat, India
-              </p>
-
-              <h2
-                style={{
-                  fontSize: "20px",
-                  fontWeight: 800,
-                  color: "#0b3c26",
-                  margin: "0 0 16px 0",
-                  fontFamily: "'Inter', sans-serif"
-                }}
-              >
-                Phone &amp; Email
-              </h2>
-
-              <table style={{ width: "100%", marginBottom: "28px", borderCollapse: "collapse" }}>
-                <tbody>
-                  <tr style={{ borderBottom: "1px solid #f1f5f9" }}>
-                    <td style={{ padding: "10px 0", fontWeight: 700, color: "#0b3c26", width: "90px" }}>Phone</td>
-                    <td style={{ padding: "10px 0" }}>
-                      <a href="tel:+916356008844" style={{ color: "#0b3c26", textDecoration: "none", fontWeight: 700 }}>
-                        +91-6356008844
-                      </a>
-                    </td>
-                  </tr>
-                  <tr style={{ borderBottom: "1px solid #f1f5f9" }}>
-                    <td style={{ padding: "10px 0", fontWeight: 700, color: "#0b3c26", verticalAlign: "top" }}>Email</td>
-                    <td style={{ padding: "10px 0" }}>
-                      <div style={{ marginBottom: "4px" }}>
-                        <a href="mailto:info@aquashaktiipl.com" style={{ color: "#1a5fb4", textDecoration: "none", fontWeight: 600 }}>
-                          info@aquashaktiipl.com
-                        </a>
-                      </div>
-                      <div>
-                        <a href="mailto:info@aquashaktiindustries.com" style={{ color: "#1a5fb4", textDecoration: "none", fontWeight: 600 }}>
-                          info@aquashaktiindustries.com
-                        </a>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td style={{ padding: "10px 0", fontWeight: 700, color: "#0b3c26" }}>Website</td>
-                    <td style={{ padding: "10px 0" }}>
-                      <a href="https://www.aquashaktiipl.com" target="_blank" rel="noopener noreferrer" style={{ color: "#1a5fb4", textDecoration: "none", fontWeight: 600 }}>
-                        www.aquashaktiipl.com
-                      </a>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div style={{ background: "#f4f0e6", padding: "18px 20px", borderRadius: "12px", border: "1px solid #e5dec9" }}>
-              <h3 style={{ fontSize: "14px", fontWeight: 800, color: "#0b3c26", margin: "0 0 8px 0", textTransform: "uppercase", letterSpacing: "0.5px" }}>
-                Certifications &amp; Accreditations
-              </h3>
-              <ul style={{ margin: 0, paddingLeft: "18px", color: "#475569", fontSize: "13.5px", lineHeight: "1.6" }}>
-                <li>ISO 9001:2015 Certified Company</li>
-                <li>WAPTAG Official Member</li>
-                <li>Make in India Enterprise</li>
-              </ul>
-            </div>
+    <div className="tmx-contact-viewport">
+      {/* 1. Thermax-Style Rounded Inner Banner (#inner-Product-banner) */}
+      <section className="tmx-contact-banner">
+        <img
+          src="/thermax-contact-ref/investor-contact-desk.jpg"
+          alt="Contact Aqua Shakti Industries"
+          className="tmx-contact-banner-img"
+        />
+        <div className="tmx-contact-banner-scrim" />
+        <div className="tmx-container tmx-contact-banner-content">
+          <div className="tmx-contact-banner-text">
+            <h1>Contact Us</h1>
+            <p className="tmx-contact-banner-desc">
+              Connect with our engineering, sales, and service specialists in Vapi, Gujarat for
+              tailored water and wastewater solutions.
+            </p>
           </div>
 
-          {/* Right Column: Send an Inquiry Form Card (Top Aligned) */}
-          <div
-            style={{
-              background: "#ffffff",
-              borderRadius: "16px",
-              padding: "36px",
-              border: "1px solid #e5dec9",
-              boxShadow: "0 10px 30px rgba(11, 60, 38, 0.06)"
-            }}
-          >
-            <h2
-              style={{
-                fontSize: "24px",
-                fontWeight: 800,
-                color: "#0b3c26",
-                margin: "0 0 20px 0",
-                fontFamily: "'Inter', sans-serif"
-              }}
-            >
-              Send an Inquiry
-            </h2>
-            <ContactForm />
+          <div className="tmx-contact-logo-card">
+            <div className="tmx-contact-logo-ring">
+              <img
+                src="/logo.png?v=25"
+                alt="Aqua Shakti Industries Logo"
+                width={84}
+                height={84}
+              />
+            </div>
+            <div className="tmx-contact-logo-meta">
+              <div className="tmx-contact-logo-name">
+                <span className="tmx-contact-aqua">Aqua</span>
+                <span className="tmx-contact-shakti">Shakti</span>
+              </div>
+              <span className="tmx-contact-logo-sub">INDUSTRIES PVT. LTD.</span>
+            </div>
           </div>
         </div>
+      </section>
 
-        {/* Google Maps Location Section */}
-        <section className="map-section" style={{ marginTop: "50px" }}>
-          <h2 className="section-heading" style={{ color: "#0b3c26", fontSize: "24px" }}>
-            Our Location
-          </h2>
-          <p className="text-block" style={{ color: "#526058", fontSize: "15px" }}>
-            Visit us at our head office in Vapi, Gujarat — conveniently located near D Mart, Chanod G.I.D.C.
-          </p>
-          <div className="map-container" style={{ borderRadius: "16px", overflow: "hidden", border: "1px solid #e5dec9", boxShadow: "0 10px 24px rgba(0,0,0,0.06)" }}>
-            <iframe
-              src="https://maps.google.com/maps?cid=6226288911405953734&output=embed"
-              width="100%"
-              height="420"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Aqua Shakti Industries Location — Vapi, Gujarat"
-            />
-          </div>
-        </section>
-
+      {/* 2. Breadcrumb */}
+      <div className="tmx-container">
+        <nav className="tmx-contact-breadcrumb" aria-label="Breadcrumb">
+          <Link href="/">Home</Link>
+          <span>/</span>
+          <span>Contact Us</span>
+        </nav>
       </div>
+
+      {/* 3. Contact Cards Grid (#investor-services-contact.InvestorContact) */}
+      <section id="investor-services-contact" className="tmx-contact-section InvestorContact">
+        <div className="tmx-container">
+          <div className="tmx-contact-info-grid">
+            {/* Card 1: Sales & Technical Support */}
+            <div className="tmx-investor-card">
+              <h3>Sales &amp; Technical Desk</h3>
+              <h6>For Industrial RO, STP, ETP, DM &amp; Specialty Chemicals Enquiries</h6>
+              <a href="tel:+916356008844" className="tmx-contact-link">
+                <img src="/thermax-contact-ref/f-tel-icon.svg" alt="" width={16} height={16} />
+                <span>+91-6356008844</span>
+              </a>
+              <a href="mailto:aquashakti99@gmail.com" className="tmx-contact-link">
+                <img src="/thermax-contact-ref/f-mail-icon.svg" alt="" width={16} height={16} />
+                <span>aquashakti99@gmail.com</span>
+              </a>
+              <a
+                href="https://wa.me/916356008844"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="tmx-contact-link"
+              >
+                <img src="/thermax-contact-ref/whatapp.svg" alt="" width={16} height={16} />
+                <span>WhatsApp: +91-6356008844</span>
+              </a>
+              <a
+                href="https://www.aquashaktiipl.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="tmx-contact-link"
+              >
+                <img src="/thermax-contact-ref/web.svg" alt="" width={16} height={16} />
+                <span>www.aquashaktiipl.com</span>
+              </a>
+            </div>
+
+            {/* Card 2: Registered Office & Works */}
+            <div className="tmx-investor-card">
+              <h3>Aqua Shakti Industries Pvt. Ltd.</h3>
+              <h6>Registered Office &amp; Manufacturing Facility (ISO 9001:2015 Certified)</h6>
+              <p className="tmx-contact-address">
+                Plot No. 394/2, 100 Shed Area, Vapi Timber Compound, Silvassa Road, G.I.D.C.,
+                Vapi, Valsad – 396195, Gujarat, India.
+              </p>
+              <p className="tmx-contact-hours">
+                <strong>Business Hours:</strong> Monday – Saturday, 09:00 AM – 06:00 PM IST
+              </p>
+              <Link href="/manufacturing" className="tmx-common-cta tmx-mt-16">
+                <span className="tmx-arrow">
+                  <img
+                    src="/thermax-contact-ref/discover-arrow.svg"
+                    alt="discover arrow"
+                    loading="lazy"
+                  />
+                </span>
+                Explore our products
+              </Link>
+            </div>
+
+            {/* Card 3 (Full-Width): Request a Call Back / Enquiry Form */}
+            <div className="tmx-investor-card tmx-investor-card-full">
+              <h3>Request a Call Back / Submit Enquiry</h3>
+              <h6>
+                Share your water treatment requirements and our engineers will respond within 24
+                hours.
+              </h6>
+              <ContactForm />
+            </div>
+
+            {/* Card 4 (Full-Width): Location & Interactive Map */}
+            <div className="tmx-investor-card tmx-investor-card-full">
+              <div className="tmx-map-header">
+                <div>
+                  <h3>Our Location &amp; Factory Map</h3>
+                  <h6>
+                    Vapi Timber Compound, Opp. Chandralok Tower, Nr. D Mart, Chanod, G.I.D.C.,
+                    Vapi, Valsad – 396195, Gujarat, India.
+                  </h6>
+                </div>
+                <a
+                  href="https://maps.google.com/?q=Vapi+Timber+Compound+Chanod+GIDC+Vapi+Gujarat+396195"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tmx-map-dir-btn"
+                >
+                  Get Directions <span aria-hidden="true">›</span>
+                </a>
+              </div>
+
+              <div className="tmx-map-frame">
+                <iframe
+                  title="Aqua Shakti Industries Location Map"
+                  src="https://maps.google.com/maps?q=Vapi+Timber+Compound,+Chanod,+GIDC,+Vapi,+Gujarat+396195&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                  width="100%"
+                  height="400"
+                  style={{ border: 0 }}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
+

@@ -60,7 +60,7 @@ export default function PrivacyPolicy() {
           If you have any questions or suggestions about our Privacy Policy, do not hesitate to contact us at:
         </p>
         <ul className="plain-list">
-          <li><strong>Email:</strong> info@aquashaktiipl.com</li>
+          <li><strong>Email:</strong> aquashakti99@gmail.com</li>
           <li><strong>Phone:</strong> +91-6356008844</li>
           <li><strong>Address:</strong> Vapi Timber Compound, Opp. Chandralok Tower, Nr. D Mart, Chanod, G.I.D.C., Vapi, Gujarat 396195, IN</li>
         </ul>

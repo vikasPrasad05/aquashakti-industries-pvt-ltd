@@ -1,0 +1,125 @@
+.node--type-products #breadcrumb {
+    margin-top: 130px;
+}
+
+.breadcrumb-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0px;
+    border-bottom: 1px solid #eee
+}
+
+.breadcrumb-container .breadcrumbs {
+    font-size: 14px;
+    color: #888
+}
+
+.breadcrumb-container .breadcrumbs .current {
+    color: var(--black)
+}
+
+.breadcrumb-container .breadcrumbs a {
+    text-decoration: none;
+    color: #888;
+    margin-right: 5px
+}
+
+.breadcrumb-container .breadcrumbs a span {
+    margin: 0 5px;
+    color: #ccc
+}
+
+.breadcrumb-container .enquiry-btn {
+    padding: 10px 20px;
+    font-size: var(--fs-18);
+    font-weight: 500;
+    color: var(--black);
+    background-color: rgba(0, 0, 0, 0);
+    border: 1px solid var(--red);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all .7s ease;
+    position: relative
+}
+
+.breadcrumb-container .enquiry-btn span {
+    position: relative
+}
+
+.breadcrumb-container .enquiry-btn::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    background-color: var(--red);
+    transition: all .5s ease
+}
+
+.breadcrumb-container .enquiry-btn:hover {
+    color: #fff
+}
+
+.breadcrumb-container .enquiry-btn:hover::before {
+    height: 100%
+}
+
+@media only screen and (min-width: 1200px)and (max-width: 1399px) {
+
+    .breadcrumb-container .breadcrumbs {
+        font-size: var(--fs-12)
+    }
+
+    .breadcrumb-container .enquiry-btn {
+        font-size: var(--fs-12);
+        margin-top: 10px
+    }
+
+}
+
+@media only screen and (min-width: 1400px)and (max-width: 1599px) {
+    .breadcrumb-container .breadcrumbs {
+        font-size: var(--fs-13)
+    }
+
+    .breadcrumb-container .enquiry-btn {
+        font-size: var(--fs-13);
+        margin-top: 10px
+    }
+}
+
+@media only screen and (min-device-width: 768px)and (max-device-width: 1024px)and (orientation: landscape) {
+    .breadcrumb-container .breadcrumbs {
+        font-size: 12px
+    }
+
+    .breadcrumb-container .enquiry-btn {
+        font-size: var(--fs-13);
+        margin-top: 10px
+    }
+}
+
+@media(min-width: 320px)and (max-width: 767px) {
+    .breadcrumb-container {
+        display: block
+    }
+
+    .breadcrumb-container .breadcrumbs {
+        font-size: 11px
+    }
+
+    .breadcrumb-container .enquiry-btn {
+        font-size: var(--fs-12);
+        margin-top: 10px;
+        width: 100%
+    }
+
+    .node--type-products #breadcrumb {
+        margin-top: 72px;
+    }
+
+}
+
+/*# sourceMappingURL=breadcrumb-with-button.css.map */

@@ -1,47 +1,125 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import ConsultationOverlay from "./ConsultationOverlay";
+
+interface NavDropdownItem {
+  name: string;
+  href: string;
+}
+
+interface NavItem {
+  name: string;
+  href: string;
+  dropdown?: NavDropdownItem[];
+  ctaLabel?: string;
+  ctaHref?: string;
+}
+
+const navLinks: NavItem[] = [
+  {
+    name: "Home",
+    href: "/",
+  },
+  {
+    name: "About",
+    href: "/about",
+  },
+  {
+    name: "Manufacturing",
+    href: "/manufacturing",
+  },
+  {
+    name: "eCommerce",
+    href: "/ecommerce",
+    ctaLabel: "eCommerce",
+    ctaHref: "/ecommerce",
+    dropdown: [
+      { name: "Activated Carbon", href: "/ecommerce/activated-carbon" },
+      { name: "Cartridge Filters", href: "/ecommerce/cartridge-filters" },
+      { name: "Pumps", href: "/ecommerce/pumps" },
+      { name: "Filter Housings & Components", href: "/ecommerce/filter-housings-components" },
+      { name: "Chemicals, Chemical Feeders & Parts", href: "/ecommerce/chemicals-feeders-parts" },
+      { name: "RO Membranes", href: "/ecommerce/ro-membranes" },
+      { name: "Ion Exchange Resins", href: "/ecommerce/ion-exchange-resins" },
+      { name: "UV Systems & Lamps", href: "/ecommerce/uv-systems-lamps" },
+    ],
+  },
+  {
+    name: "News",
+    href: "/blogs",
+    ctaLabel: "Read All Blogs",
+    ctaHref: "/blogs",
+    dropdown: [
+      { name: "Latest News & Blogs", href: "/blogs" },
+      { name: "Request Free Consultation", href: "/contact" },
+      { name: "Our Work", href: "/our-work" },
+    ],
+  },
+];
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [hoveredMenu, setHoveredMenu] = useState<string | null>(null);
+  const [consultationOpen, setConsultationOpen] = useState(false);
+  const hoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 15) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+      setIsScrolled(window.scrollY > 15);
     };
-
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const toggleMenu = () => {
-    setIsOpen(!isOpen);
-    // Reset any opened dropdown when closing/opening main menu
-    if (isOpen) {
-      setOpenDropdown(null);
-    }
+    setIsOpen((prev) => {
+      if (prev) setOpenDropdown(null);
+      return !prev;
+    });
   };
 
   const closeMenu = () => {
     setIsOpen(false);
     setOpenDropdown(null);
+    setHoveredMenu(null);
   };
 
-  const handleLinkClick = (link: { name: string; href: string; dropdown?: { name: string; href: string }[] }, e: React.MouseEvent) => {
-    if (link.dropdown && typeof window !== "undefined" && window.innerWidth <= 900) {
+  const handleMenuEnter = (name: string) => {
+    if (hoverTimeoutRef.current) {
+      clearTimeout(hoverTimeoutRef.current);
+      hoverTimeoutRef.current = null;
+    }
+    setHoveredMenu(name);
+  };
+
+  const handleMenuLeave = () => {
+    if (hoverTimeoutRef.current) {
+      clearTimeout(hoverTimeoutRef.current);
+    }
+    hoverTimeoutRef.current = setTimeout(() => {
+      setHoveredMenu(null);
+    }, 160);
+  };
+
+  const handleLinkClick = (link: NavItem, e: React.MouseEvent) => {
+    if (link.name === "Manufacturing" && link.dropdown) {
+      e.preventDefault();
+      if (typeof window !== "undefined" && window.innerWidth <= 960) {
+        setOpenDropdown((prev) => (prev === link.name ? null : link.name));
+      } else {
+        setHoveredMenu((prev) => (prev === link.name ? null : link.name));
+      }
+      return;
+    }
+
+    if (link.dropdown && typeof window !== "undefined" && window.innerWidth <= 960) {
       e.preventDefault();
       setOpenDropdown((prev) => (prev === link.name ? null : link.name));
     } else {
@@ -49,133 +127,138 @@ export default function Navbar() {
     }
   };
 
-  const navLinks = [
-    { name: "HOME", href: "/" },
-    { name: "ABOUT", href: "/about" },
-    {
-      name: "PRODUCTS",
-      href: "/products",
-      dropdown: [
-        { name: "Industrial RO Plants", href: "/products?tab=ro" },
-        { name: "STP & ETP Wastewater", href: "/products?tab=wastewater" },
-        { name: "Softeners & DM Plants", href: "/products?tab=softener" },
-        { name: "Components & Spare Parts", href: "/products?tab=spares" },
-        { name: "Water Treatment Chemicals", href: "/chemicals" },
-      ],
-    },
-    { name: "BLOGS", href: "/blogs" },
-    { name: "CONTACT", href: "/contact" },
-  ];
-
   return (
-    <header className={`site-header ${isScrolled ? "is-scrolled" : ""}`}>
-      <nav className="topbar" aria-label="Main navigation">
-        {/* Left: Brand Logo & Title */}
-        <Link href="/" className="topbar-left" aria-label="Aqua Shakti Industries - Home" onClick={closeMenu}>
+    <header className={`aq-header ${isScrolled ? "is-scrolled" : ""}`}>
+      <nav className="aq-header-container aq-navbar" aria-label="Main navigation">
+        {/* Left: Brand Logo */}
+        <Link
+          href="/"
+          className="aq-brand"
+          aria-label="Aqua Shakti Industries - Home"
+          onClick={closeMenu}
+        >
           <img
             src="/logo.png?v=25"
             alt="Aqua Shakti Industries Logo"
-            className="topbar-logo"
-            width={48}
-            height={48}
+            className="aq-brand-logo"
+            width={44}
+            height={44}
             loading="eager"
           />
-          <div className="topbar-brand">
-            AQUASHAKTI
-            <span className="watercolor-text">INDUSTRIES PRIVATE LIMITED</span>
+          <div className="aq-brand-text-wrap">
+            <div className="aq-brand-wordmark">
+              <span className="aq-word-aqua">Aqua</span>
+              <span className="aq-word-tech">Shakti</span>
+            </div>
+            <span className="aq-brand-sub">INDUSTRIES PVT. LTD.</span>
           </div>
         </Link>
 
-        {/* Right Group: Right-Aligned Navigation Links & Contact Info */}
-        <div className="topbar-right-group">
-          <ul className={`topbar-nav ${isOpen ? "open" : ""}`} role="menubar">
+        {/* Right: Navigation Links + Contact Pill + Search Circle */}
+        <div className="aq-nav-right">
+          <ul className={`aq-nav-list ${isOpen ? "is-open" : ""}`} role="menubar">
             {navLinks.map((link) => {
-              const isActive = pathname === link.href || (link.dropdown && link.dropdown.some((sub) => pathname === sub.href));
+              const isActive =
+                pathname === link.href ||
+                (link.dropdown && link.dropdown.some((sub) => pathname === sub.href));
               const hasDropdown = !!link.dropdown;
               const isDropdownOpen = openDropdown === link.name;
 
               return (
-                <li key={link.name} className={hasDropdown ? "has-dropdown" : ""} role="none">
+                <li
+                  key={link.name}
+                  className={`aq-nav-item ${hasDropdown ? "has-dropdown" : ""} ${
+                    hoveredMenu === link.name ? "is-hovered" : ""
+                  }`}
+                  role="none"
+                  onMouseEnter={() => hasDropdown && handleMenuEnter(link.name)}
+                  onMouseLeave={() => hasDropdown && handleMenuLeave()}
+                >
                   <Link
                     href={link.href}
                     role="menuitem"
-                    className={`nav-link ${isActive ? "active" : ""}`}
+                    className={`aq-nav-link ${isActive ? "is-active" : ""}`}
                     onClick={(e) => handleLinkClick(link, e)}
                   >
-                    {link.name}
+                    <span>{link.name}</span>
                     {hasDropdown && (
-                      <svg className={`dropdown-arrow ${isDropdownOpen ? "is-open" : ""}`} width="9" height="5" viewBox="0 0 10 6" fill="none" stroke="currentColor">
-                        <path d="M1 1L5 5L9 1" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                      <svg
+                        className={`aq-chevron ${isDropdownOpen ? "is-open" : ""}`}
+                        width="10"
+                        height="6"
+                        viewBox="0 0 10 6"
+                        fill="none"
+                        stroke="currentColor"
+                      >
+                        <path
+                          d="M1 1L5 5L9 1"
+                          strokeWidth="1.6"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
                       </svg>
                     )}
-                    {/* Animated Vertical Water Dripping Stream Effect */}
-                    <span className="water-drip-stream" aria-hidden="true">
-                      <span className="drip-drop drip-1">
-                        <svg width="10" height="12" viewBox="0 0 24 24" fill="#1a5fb4">
-                          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
-                        </svg>
-                      </span>
-                      <span className="drip-drop drip-2">
-                        <svg width="8" height="10" viewBox="0 0 24 24" fill="#0284c7">
-                          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
-                        </svg>
-                      </span>
-                      <span className="drip-drop drip-3">
-                        <svg width="6" height="8" viewBox="0 0 24 24" fill="#38bdf8">
-                          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
-                        </svg>
-                      </span>
-                      <span className="drip-splash" />
-                    </span>
                   </Link>
 
-                  {hasDropdown && (
-                    <ul className={`dropdown-menu ${isDropdownOpen ? "mobile-open" : ""}`}>
-                      {link.dropdown.map((sub) => (
-                        <li key={sub.name}>
-                          <Link href={sub.href} onClick={closeMenu}>
-                            {sub.name}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
+                  {hasDropdown && link.dropdown && (
+                    <div className={`aq-megamenu ${isDropdownOpen ? "is-mobile-open" : ""}`}>
+                      <ul className="aq-megamenu-grid">
+                        {link.dropdown.map((sub) => (
+                          <li key={sub.name}>
+                            {sub.name === "Request Free Consultation" ? (
+                              <button
+                                type="button"
+                                className="aq-megamenu-action-link"
+                                onClick={() => {
+                                  closeMenu();
+                                  setConsultationOpen(true);
+                                }}
+                              >
+                                {sub.name}
+                              </button>
+                            ) : (
+                              <Link href={sub.href} onClick={closeMenu}>
+                                {sub.name}
+                              </Link>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   )}
                 </li>
               );
             })}
+
+            <li className="aq-nav-cta-mobile" role="none">
+              <Link href="/contact" className="aq-nav-contact-pill" onClick={closeMenu}>
+                Contact
+              </Link>
+            </li>
           </ul>
 
-          {/* Contact Information Block */}
-          <div className="topbar-contact-block">
-            <a href="mailto:info@aquashaktiipl.com" className="contact-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                <polyline points="22,6 12,13 2,6" />
-              </svg>
-              info@aquashaktiipl.com
-            </a>
-            <div className="contact-phones">
-              <a href="tel:+916356008844" className="contact-item">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                </svg>
-                +91-6356008844
-              </a>
-            </div>
-          </div>
-        </div>
+          <Link href="/contact" className="aq-nav-contact-pill aq-desktop-only">
+            Contact
+          </Link>
 
-        {/* Hamburger Icon for Mobile */}
-        <button
-          className={`hamburger ${isOpen ? "active" : ""}`}
-          onClick={toggleMenu}
-          aria-label="Toggle navigation"
-        >
-          <span className="bar"></span>
-          <span className="bar"></span>
-          <span className="bar"></span>
-        </button>
+          <button
+            type="button"
+            className={`aq-hamburger ${isOpen ? "is-open" : ""}`}
+            onClick={toggleMenu}
+            aria-label="Toggle navigation menu"
+            aria-expanded={isOpen}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
       </nav>
+
+      <ConsultationOverlay
+        isOpen={consultationOpen}
+        onClose={() => setConsultationOpen(false)}
+      />
     </header>
   );
 }
