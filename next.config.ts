@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: "export",
+
   /* Performance optimizations */
   compress: true,
   poweredByHeader: false,
@@ -8,6 +10,7 @@ const nextConfig: NextConfig = {
 
   /* Image optimization */
   images: {
+    unoptimized: true,
     formats: ["image/webp", "image/avif"],
     minimumCacheTTL: 31536000, // 1 year cache for optimized images
     deviceSizes: [640, 750, 828, 1080, 1200],
