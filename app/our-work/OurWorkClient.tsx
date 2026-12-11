@@ -22,7 +22,7 @@ const projects: ProjectItem[] = [
     location: "Shirwal, Maharashtra, India",
     solution: "Water Reuse & Zero Liquid Discharge",
     industry: "Pharmaceuticals",
-    image: "/aquatech-work-ref/market-listing_manufacturing-mega.jpg",
+    image: "/aquatech-work-ref/exemed-pharma.jpg",
     summary:
       "Deployed advanced membrane distillation and multi-stage RO recovery to eliminate liquid discharge while recovering high-purity reusable process water for pharmaceutical capsule manufacturing.",
     highlights: [
@@ -37,7 +37,7 @@ const projects: ProjectItem[] = [
     location: "Jamnagar, Gujarat, India",
     solution: "Industrial Water Treatment",
     industry: "Energy & Chemicals",
-    image: "/aquatech-work-ref/reliance-industries-700x600-.png",
+    image: "/aquatech-work-ref/waaree-energies.jpg",
     summary:
       "Engineered high-capacity ultrafiltration, reverse osmosis, and demineralization trains supporting continuous petrochemical and refining operations.",
     highlights: [
@@ -52,7 +52,7 @@ const projects: ProjectItem[] = [
     location: "Ahmadi, Kuwait",
     solution: "Industrial Water Treatment",
     industry: "Oil & Gas",
-    image: "/aquatech-work-ref/koc20-5-(3).jpg",
+    image: "/aquatech-work-ref/macleods-pharma.jpg",
     summary:
       "Turnkey produced water treatment system designed to remove hydrocarbons, suspended solids, and dissolved salts for safe reinjection and industrial reuse.",
     highlights: [
@@ -67,7 +67,7 @@ const projects: ProjectItem[] = [
     location: "North America",
     solution: "Biological Treatment",
     industry: "Food & Beverage",
-    image: "/aquatech-work-ref/technology-details_biomod-egsb_1-1-(4).jpg",
+    image: "/aquatech-work-ref/nilkamal-plastics.jpg",
     summary:
       "High-rate Expanded Granular Sludge Bed (EGSB) anaerobic reactor converting high-COD food processing wastewater into clean biogas and reusable effluent.",
     highlights: [
@@ -82,7 +82,7 @@ const projects: ProjectItem[] = [
     location: "Nevada, United States",
     solution: "Critical Minerals & Resource Recovery",
     industry: "Mining & Metals",
-    image: "/aquatech-work-ref/indsutry_decarbonization-mega.jpg",
+    image: "/aquatech-work-ref/powerica-ltd.jpg",
     summary:
       "Integrated membrane concentration, ion exchange, and crystallization flowsheet producing battery-grade lithium carbonate from geothermal brine.",
     highlights: [
@@ -97,7 +97,7 @@ const projects: ProjectItem[] = [
     location: "Pyeongtaek, South Korea",
     solution: "Water Reuse & Zero Liquid Discharge",
     industry: "Technology & Semiconductors",
-    image: "/aquatech-work-ref/kakaotalk_20190805_155343371_04-3-(1).jpg",
+    image: "/aquatech-work-ref/softech-pharma.jpg",
     summary:
       "Sub-parts-per-billion ultrapure water generation combined with high-recovery fab wastewater recycling to support advanced semiconductor manufacturing.",
     highlights: [
